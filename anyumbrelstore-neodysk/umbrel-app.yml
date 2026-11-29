@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: media
 name: NeoDysk
-version: "2-beta.06"
+version: "2-beta.07"
 tagline: Usenet-Streaming über WebDAV/FUSE (Rust-V2-Fork), parallel zur V1-App installierbar
 description: >-
   NeoDysk (Rust-Neubau aus DemianosHB/neodysk, vormals infinidysk, Branch rust) mountet
@@ -38,6 +38,18 @@ description: >-
   eigenes Login geschützt. Nur im lokalen Netz bzw. hinter einem VPN
   betreiben.
 releaseNotes: >-
+  2-beta.07 - Fork-Release (rust @ a700b32, Tag v2-beta.07): Overview:
+  Pro-Indexer-Download- und API-Hit-Statistiken, aus v1 portiert (#83).
+  Watchtower: Versuchs-Zeitstempel zeigen keine Jahrtausende mehr in der
+  Zukunft - attemptedAtUnix in Sekunden statt Millisekunden (#60). DB: ASCII-
+  Case-Folding gepinnt, gefaltete Ordnernamen indiziert, Blocklist-Marker
+  persistiert (#84). Performance: anime-lists elementweise statt komplett
+  gelesen, SQLite-nach-PostgreSQL-Kopie gechunkt (WAL begrenzt), yEnc-Header
+  statt Gesamtdatei beim Messen ungleich geteilter Dateien (#84). Docs/CI:
+  README als Fork-Landingpage neu gestaltet (#59), v2*-Release-Historie ins
+  Image eingebettet (#79), PORTING.md aktualisiert (#82), Workflows auf
+  Action-SHAs gepinnt (#102). Image: ghcr.io/demianoshb/neodysk-rust:v2-beta.07
+  (multi-arch amd64/arm64, auch latest). Pre-Release, nicht fuer Produktion.
   2-beta.06 - Fork-Release (rust @ 070fc16, Tag v2-beta.06): Search: Watchtower-
   verifizierte Releases werden wieder als solche in den Suchergebnissen markiert
   und nach oben gewichtet - Kandidaten-Warming aus der Watchtower-Shortlist, wenn
