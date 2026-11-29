@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: media
 name: NeoDysk
-version: "2-beta.07"
+version: "2-beta.08"
 tagline: Usenet-Streaming über WebDAV/FUSE (Rust-V2-Fork), parallel zur V1-App installierbar
 description: >-
   NeoDysk (Rust-Neubau aus DemianosHB/neodysk, vormals infinidysk, Branch rust) mountet
@@ -38,6 +38,24 @@ description: >-
   eigenes Login geschützt. Nur im lokalen Netz bzw. hinter einem VPN
   betreiben.
 releaseNotes: >-
+  2-beta.08 - Fork-Release (rust @ 49d09f6, Tag v2-beta.08): Playback: Wiedergabe startet
+  on demand und streamt den pre-verifizierten Winner direkt aus dem Usenet (range-faehig),
+  statt auf den kompletten Download zu warten; neues Setting play.stream-mode (Default
+  direct, opt-out queue, UI-Toggle); Archiv-Releases werden beim Streaming on the fly auf
+  RAR-/7z-Header inspiziert - gepackte Video-Member streamen ohne Queue,
+  komprimierte/verschluesselte Archive bleiben im Queue-Pfad; Watchdog zeigt den neuen
+  Streamed-Outcome (#124). Stream: Wechsel zum naechsten Release mitten im Stream, wenn
+  die Wiedergabe an jedem Provider fehlschlaegt; streaming-getriggerte Repairs springen
+  in der Repair-Queue vor (#122). Security: addurl/queue-from-url fetchen default keine
+  internen Hosts mehr (loopback/private/CGNAT/reserved; DNS-Antworten werden vor dem
+  Connect geprueft und gepinnt), Opt-in via network.fetch_allow_private (Settings ->
+  Network, ENV INFINIDYSK__NETWORK__FETCH_ALLOW_PRIVATE); Support-Bundles redigieren
+  API-Key-Query-Parameter (#121). Indexer: Prowlarr-Query- und Grab-Limits in den
+  Indexer-API-Nutzungsstatistiken (#104). Deps: minimatch >= 11.0.1
+  (GHSA-g3hv-75wg-m249, #107), curve25519-dalek 5.1.0 (RUSTSEC-2026-0620). CI: CodeQL
+  fuer Rust, gitleaks-Scan und SECURITY.md (#103, #106); flaky Mid-Stream-Failover-Test
+  auf PostgreSQL gefixt (#125). Image: ghcr.io/demianoshb/neodysk-rust:v2-beta.08
+  (multi-arch amd64/arm64, auch latest). Pre-Release, nicht fuer Produktion.
   2-beta.07 - Fork-Release (rust @ a700b32, Tag v2-beta.07): Overview:
   Pro-Indexer-Download- und API-Hit-Statistiken, aus v1 portiert (#83).
   Watchtower: Versuchs-Zeitstempel zeigen keine Jahrtausende mehr in der
