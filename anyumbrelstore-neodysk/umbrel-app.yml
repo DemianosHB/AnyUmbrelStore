@@ -4,7 +4,7 @@ storage:
   dataRoot: data
 category: media
 name: NeoDysk
-version: "2-beta.08"
+version: "2-beta.10"
 tagline: Usenet-Streaming über WebDAV/FUSE (Rust-V2-Fork), parallel zur V1-App installierbar
 description: >-
   NeoDysk (Rust-Neubau aus DemianosHB/neodysk, vormals infinidysk, Branch rust) mountet
@@ -38,6 +38,27 @@ description: >-
   eigenes Login geschützt. Nur im lokalen Netz bzw. hinter einem VPN
   betreiben.
 releaseNotes: >-
+  2-beta.09 - Fork-Release (rust @ 0b58fab, Tag v2-beta.09; kam nicht als Store-Release,
+  da der v2-beta.09-Image-Build an 'UID 1000 is not unique' scheiterte): Import: der
+  1.x-Import uebernimmt auch die Fork-Settings SOCKS5-Proxy und Read-Ahead-Repair
+  (#138). Playback: Direct-Stream-Failover auf Paritaet - Wechsel zum naechsten Release
+  mitten im Stream bei Stall, 503-Retry (#61/#130); Indexer-Trefferzaehler und Play-Tokens
+  ueberstehen Restarts (#63/#129). Security: Admin-Login rate-limited, Session-Cookies nur
+  Secure ueber HTTPS, Docker-Image laeuft als non-root uid/gid 1000 (#136; Bestandsdaten
+  unter /config muessen fuer uid 1000 schreibbar sein). Fixes: Exclude-Pattern-Matchzeit
+  fuer Lookaround-Regexes begrenzt (#77/#137); Prowlarr-Query-/Grab-Limits via
+  baseSettings-Felder (#128); gestallte Play-Streams werden nach dem Idle-Timeout
+  geschlossen, Active Reads leeren sich (#127); WebDAV-Credential-Fingerprint und weitere
+  Issue-Tracker-Fixes (#126); C#-Migration-Einmal-Durchlaeufe und Import-Cleanups vor
+  beta 1 (#139). Chores: Performance-Figuren gegen 1.x-Baselines (#141); GitHub-Wiki,
+  README-Link, Doc-Checks in jedem PR (#140).
+  2-beta.10 - Fork-Release (rust @ 05053cd, Tag v2-beta.10): Build-Fix: das Image baut
+  wieder auf ubuntu:26.04 - das Basis-Image bringt bereits einen uid-1000-User mit, der
+  vorhandene Account wird vor dem useradd entfernt (der v2-beta.09-Build scheiterte an
+  'UID 1000 is not unique'); das Image laeuft weiterhin als non-root uid/gid 1000
+  (#142). CI: geplanter Upstream-Check fuer infinidysk/infinidysk main (#149). Image:
+  ghcr.io/demianoshb/neodysk-rust:v2-beta.10 (multi-arch amd64/arm64, auch latest).
+  Pre-Release, nicht fuer Produktion.
   2-beta.08 - Fork-Release (rust @ 49d09f6, Tag v2-beta.08): Playback: Wiedergabe startet
   on demand und streamt den pre-verifizierten Winner direkt aus dem Usenet (range-faehig),
   statt auf den kompletten Download zu warten; neues Setting play.stream-mode (Default
