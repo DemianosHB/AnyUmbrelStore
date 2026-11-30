@@ -12,13 +12,13 @@ services:
     # NeoDysk (Rust-V2-Fork, Branch rust). Image seit Demianos2:
     # ghcr.io/demianoshb/neodysk-rust (Repo-Umbenennung DemianosHB/neodysk,
     # Demianos1 hiess es noch infinidysk-rust).
-    # Pre-Release-Testing parallel zur V1-App (anyumbrelstore-infinidysk);
+    # Laeuft parallel zur V1-App (anyumbrelstore-infinidysk);
     # eigenes APP_DATA_DIR => getrenntes /config, kein Zugriff auf V1-Daten.
     # PUID/PGID wie in V1 bewusst weggelassen: der Rust-Binary läuft ohne
     # LinuxServer-Basis; TZ und INFINIDYSK__*-Vars werden unterstützt.
     # Der Healthcheck steckt im Image selbst (eigener Healthcheck-Binary:
     # DB, FUSE-Mount, Import-Worker; start-period 10m deckt 1.x-Import ab).
-    image: ghcr.io/demianoshb/neodysk-rust:v2-beta.10
+    image: ghcr.io/demianoshb/neodysk-rust:v2.0.0
     restart: on-failure
     volumes:
       - ${APP_DATA_DIR}/data:/config
