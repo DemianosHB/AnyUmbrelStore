@@ -45,6 +45,8 @@ dependencies: []
 repo: https://github.com/passteque/gluetun
 support: https://github.com/passteque/gluetun/issues
 releaseNotes: >-
+  Automatische(s) Digest-Update(s) (Renovate): ghcr.io/qdm12/gluetun:latest
+  sha256:e524bca06318 → sha256:588669f087af.
   Packaging-Update -pkg3 (Port-Kollision): Shadowsocks-Host-Port von
   8388 auf 18388 geaendert, da Port 8388 inzwischen von der offiziellen
   Mastodon-App (getumbrel/umbrel-apps) belegt wird und der App Store
