@@ -13,7 +13,7 @@ name: Gluetun VPN
 # (Regex erlaubt nur Whitespace dazwischen); erfasst nur den Digest
 # und laesst den -pkgN-Suffix unberuehrt.
 # renovate: datasource=docker depName=ghcr.io/qdm12/gluetun currentValue=latest
-version: "sha256:e524bca063181a11a56302669cb82b3e62217e379deeb5f52933ae2a8f80bf5b-pkg3"
+version: "sha256:588669f087afa1c57199bd82dcb9160a141cf1285a3eb8a0baa0d513feca98fa-pkg3"
 tagline: VPN-Client-Container mit eingebautem Web-Interface
 description: >-
   Leichter VPN-Client-Container mit Unterstützung für viele Anbieter,
@@ -45,6 +45,8 @@ dependencies: []
 repo: https://github.com/passteque/gluetun
 support: https://github.com/passteque/gluetun/issues
 releaseNotes: >-
+  Automatische(s) Digest-Update(s) (Renovate): ghcr.io/qdm12/gluetun:latest
+  sha256:e524bca06318 → sha256:588669f087af.
   Packaging-Update -pkg3 (Port-Kollision): Shadowsocks-Host-Port von
   8388 auf 18388 geaendert, da Port 8388 inzwischen von der offiziellen
   Mastodon-App (getumbrel/umbrel-apps) belegt wird und der App Store
