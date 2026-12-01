@@ -39,11 +39,11 @@ Lightweight VPN client container (WireGuard & OpenVPN, many providers). The web 
 
 - HTTP proxy: port **8009**
 - SOCKS5 proxy: port **1080**
-- Shadowsocks: port **8388**
+- Shadowsocks: port **18388** (container port 8388)
 
 On install, VPN provider, VPN type and WireGuard private key must be provided (`VPN_SERVICE_PROVIDER`, `VPN_TYPE`, `WIREGUARD_PRIVATE_KEY`, `SERVER_COUNTRIES`).
 
-Gluetun follows the **dev channel** (`latest`, digest-pinned) because the built-in SOCKS5 proxy server is so far only included there and in no stable release. Renovate updates the digest automatically. The web UI runs on port 30126 (packaging change: the original port 8010 collides with the Ryot package from another community store); HTTP proxy (8009), SOCKS5 (1080) and Shadowsocks (8388) remain unchanged – AIOStreams and InfiniDysk reach Gluetun via the container name. Since packaging version -pkg2, the web UI also addresses the Gluetun API through the app’s own container name (`anyumbrelstore-gluetun_app_1`) instead of the bare `app` service name, which collided with the official AirTrail package (Docker DNS resolves bare service names across all apps in the shared Umbrel network, see AGENTS.md).
+Gluetun follows the **dev channel** (`latest`, digest-pinned) because the built-in SOCKS5 proxy server is so far only included there and in no stable release. Renovate updates the digest automatically. The web UI runs on port 30126 (packaging change: the original port 8010 collides with the Ryot package from another community store); HTTP proxy (8009) and SOCKS5 (1080) remain unchanged – since packaging version -pkg3, Shadowsocks listens on host port 18388 (container port 8388) because port 8388 is now used by the official Mastodon app, and existing Shadowsocks clients must be switched to port 18388. AIOStreams and InfiniDysk reach Gluetun via the container name. Since packaging version -pkg2, the web UI also addresses the Gluetun API through the app’s own container name (`anyumbrelstore-gluetun_app_1`) instead of the bare `app` service name, which collided with the official AirTrail package (Docker DNS resolves bare service names across all apps in the shared Umbrel network, see AGENTS.md).
 
 ### Profilarr
 
@@ -55,7 +55,6 @@ Offsite backup for the official Paperless-ngx app – **one app, two containers*
 
 - **dbdump** (`postgres:18`): creates a `pg_dump | gzip` dump of the Paperless PostgreSQL database daily at 01:30 (Europe/Berlin) into the app data (`db-export`, 7 daily versions, written atomically). The pg_dump client may be newer than the database server, never older – Renovate can therefore safely bump the tag.
 - **duplicati** (official `duplicati/duplicati` image, digest-pinned like the official Umbrel app): backs up the documents (`/mnt/source/media`) and the DB dumps (`/mnt/source/db-export`) via SFTP (port 22, password authentication – deliberately no SSH keys), e.g. to a Hetzner Storage Box. Backup job, schedule (right after the DB dump, e.g. 02:30), AES-256 encryption and retention are set up in the usual Duplicati web UI.
-
 The official Paperless app is neither forked nor modified – `media` is only mounted read-only into the backup app. The Duplicati container runs as root (image default) because Docker creates missing bind-mount folders and the dbdump container creates the app data root-owned; the backup sources remain mounted read-only. Restore: documents via the Duplicati web UI, DB dump via `gunzip -c paperless-YYYY-MM-DD.sql.gz | docker exec -i paperless_db_1 psql -U paperless paperless`, then rebuild the search index in Paperless.
 
 ### AIOStreams
@@ -93,7 +92,6 @@ Dashboard login: `admin` plus app password (app credentials). Store tokens (e.g.
 Poster and metadata service for Stremio and Nuvio: AIOMetadata delivers posters, logos, backgrounds, descriptions, ratings and episode lists from TMDB, TVDB, IMDb, Fanart.tv, TVmaze and more – with language-aware artwork selection (German posters with fallback) and optional ratings directly on the posters (RatingPosterDB). A catalog builder adds own rows (TMDB trending, genres, streaming providers, MDBList), and the collection builder can even export collections to Nuvio. In the Nuvio stack it complements Watchly as the poster/metadata layer next to the per-profile recommendation catalogs.
 
 First steps: set the TMDB API key in the app settings (`BUILT_IN_TMDB_API_KEY`, free at themoviedb.org; the optional TVDB, Fanart.tv, RPDB and MDBList keys belong there as well), then open the web UI behind the Umbrel login and configure everything under `/configure`: pick catalogs, providers and artwork, set the language to German, save – note the UUID and password shown, both are needed to edit the configuration later. The install step generates the manifest URL that goes into Nuvio per profile under Settings → Addons; each Nuvio profile can use its own configuration.
-
 The configuration UI is protected by the Umbrel login; only the addon paths Nuvio needs (`/stremio/*`, the signed artwork proxies `/poster`, `/logo`, `/background`, `/landscape` and `/poster-cache/*`) are reachable without Umbrel cookies – protected by the UUID/config token in the path and the HMAC signature. Cache warming is deliberately disabled in the package (RAM budget), Redis runs with a small memory cap as a cache only. Since packaging version 4.1.0+pkg1, Redis is likewise addressed via the app’s own container name – see the Watchly section for the background. Renovate updates the manifest version and image tag together.
 
 ### OpenPosterDB
@@ -108,7 +106,7 @@ Die App läuft ohne Umbrel-Login-Gate, weil die Bild-Pfade mit dem zufälligen A
 
 Self-hosted Artwork-Engine als Drop-in-Alternative zu RatingPosterDB: XRDB generiert Poster, Backdrops, Thumbnails und Logos mit Rating-Badges direkt auf dem Artwork - Bewertungen aus 13 Quellen (IMDb, TMDB, Rotten Tomatoes, Metacritic, Letterboxd, Trakt, SIMKL, MyAnimeList, AniList, Kitsu u. a.). Gegenüber RPDB/OPDB sind die Artwork-Quellen frei wählbar und in ihrer Reihenfolge konfigurierbar, z. B. Fanart.tv als Primärquelle mit TMDB als Fallback. Profile mit eigenem Alias, Stremio-Addon und eine RPDB-Kompatibilitätsroute sind eingebaut.
 
-Erste Schritte: Weboberfläche hinter dem Umbrel-Login (umbrel.internal:30131) öffnen, Fanart.tv-API-Key (kostenlos) hinterlegen und Profile anlegen (Provider-Reihenfolge, Ratings, Badge-Stil, Sprache de). Der Admin-Key entspricht dem App-Passwort; XRDB_AIOM_ALLOW_PRIVATE=true erlaubt den Ein-Klick-Install der Profile in AIOMetadata. Danach AIOMetadata (Art Providers → URL Patterns) und Watchly (Custom-Template) auf die XRDB-URLs umstellen - Basis-URL http://umbrel.internal:30131. XRDB hat keine eigene Landscape-Fläche: Landschaften laufen über das Backdrop-Pattern; ohne IMDb-ID liefert Watchly kein Custom-Poster.
+Erste Schritte: Weboberfläche hinter dem Umbrel-Login (umbrel.local:30131) öffnen, Fanart.tv-API-Key (kostenlos) hinterlegen und Profile anlegen (Provider-Reihenfolge, Ratings, Badge-Stil, Sprache de). Der Admin-Key entspricht dem App-Passwort; XRDB_AIOM_ALLOW_PRIVATE=true erlaubt den Ein-Klick-Install der Profile in AIOMetadata. Danach AIOMetadata (Art Providers → URL Patterns) und Watchly (Custom-Template) auf die XRDB-URLs umstellen - Basis-URL http://umbrel.local:30131. XRDB hat keine eigene Landscape-Fläche: Landschaften laufen über das Backdrop-Pattern; ohne IMDb-ID liefert Watchly kein Custom-Poster.
 
 Die App läuft hinter dem Umbrel-Login-Gate; ohne Umbrel-Cookies freigegeben sind nur die Bild- und Addon-Pfade (/poster, /backdrop, /thumbnail, /logo, /stremio, /healthz, /readyz) - die RPDB-Kompatibilitätsroute mit dem Key als erstem Pfad-Segment ist wie bei OpenPosterDB nicht freigebbar (Whitelist kennt nur Prefix-Regeln). Der Image-Cache (Bind-Mount data/xrdb, cache-Unterordner regenerierbar) ist vom Backup ausgenommen, mem_limit 768m mit internem Memory-Limit (XRDB_MEMORY_LIMIT_MB 512). Das Image ist auf Version und Digest gepinnt (Multi-Arch); Renovate updates the manifest version and image tag together.
 
@@ -122,7 +120,6 @@ Each app lives in its own folder, named after its app ID (prefix `anyumbrelstore
   docker-compose.yml  # Docker services
   icon.svg            # app icon (optional, community stores)
 ```
-
 The store definition is in [`umbrel-app-store.yml`](umbrel-app-store.yml).
 
 ## Maintenance

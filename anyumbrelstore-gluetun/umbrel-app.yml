@@ -6,13 +6,14 @@ category: networking
 name: Gluetun VPN
 # Packaging-Suffix -pkgN: liefert Packaging-Aenderungen ohne Image-Aenderung
 # aus (-pkg1: WebUI-Port 8010->30126; -pkg2: WebUI-Hostname auf den eigenen
-# Container-Namen gepinnt).
+# Container-Namen gepinnt; -pkg3: Shadowsocks-Host-Port 8388->18388, da 8388
+# inzwischen von Mastodon im offiziellen Store belegt wird).
 # (Umbrel erkennt Updates ueber String-Ungleichheit der Version).
 # Wichtig: Die renovate-Annotation muss DIREKT ueber version: stehen
 # (Regex erlaubt nur Whitespace dazwischen); erfasst nur den Digest
 # und laesst den -pkgN-Suffix unberuehrt.
 # renovate: datasource=docker depName=ghcr.io/qdm12/gluetun currentValue=latest
-version: "sha256:e524bca063181a11a56302669cb82b3e62217e379deeb5f52933ae2a8f80bf5b-pkg2"
+version: "sha256:e524bca063181a11a56302669cb82b3e62217e379deeb5f52933ae2a8f80bf5b-pkg3"
 tagline: VPN-Client-Container mit eingebautem Web-Interface
 description: >-
   Leichter VPN-Client-Container mit Unterstützung für viele Anbieter,
@@ -30,7 +31,9 @@ description: >-
 
 
   Für andere Apps erreichbar unter: HTTP-Proxy auf Port 8009,
-  SOCKS5-Proxy auf Port 1080, Shadowsocks auf Port 8388.
+  SOCKS5-Proxy auf Port 1080, Shadowsocks auf Host-Port 18388
+  (Container-Port 8388). Der Container benötigt für den VPN-Tunnel
+  die Capability NET_ADMIN und das Gerät /dev/net/tun.
 
 
   Hinweis: Dieses Paket folgt dem Entwicklungs-Kanal (latest) von
@@ -42,6 +45,14 @@ dependencies: []
 repo: https://github.com/passteque/gluetun
 support: https://github.com/passteque/gluetun/issues
 releaseNotes: >-
+  Packaging-Update -pkg3 (Port-Kollision): Shadowsocks-Host-Port von
+  8388 auf 18388 geaendert, da Port 8388 inzwischen von der offiziellen
+  Mastodon-App (getumbrel/umbrel-apps) belegt wird und der App Store
+  Check deshalb jede PR blockierte. Container-Port bleibt 8388;
+  HTTP-Proxy (8009) und SOCKS5 (1080) sind unveraendert. Image
+  unveraendert (gleicher Digest). Bestehende Shadowsocks-Clients
+  muessen auf Host-Port 18388 umgestellt werden.
+
   Automatische(s) Digest-Update(s) (Renovate): ghcr.io/qdm12/gluetun:latest
   sha256:6d21823e204e → sha256:e524bca06318.
   Automatische(s) Digest-Update(s) (Renovate): ghcr.io/qdm12/gluetun:latest
