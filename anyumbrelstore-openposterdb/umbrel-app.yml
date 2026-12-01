@@ -26,7 +26,7 @@ environment:
 category: media
 name: OpenPosterDB
 # renovate: datasource=docker depName=pnrxa/openposterdb versioning=semver
-version: "1.3.0"
+version: "1.4.0"
 tagline: Self-hosted Rating-Poster-Service (Drop-in-Alternative zu RPDB) für Stremio und Nuvio
 description: >-
   OpenPosterDB generiert Poster, Logos, Backdrops und Episode-Stills mit
@@ -63,7 +63,7 @@ description: >-
   Bild-Cache ist vom Backup ausgenommen (regenerierbar), die SQLite-Datenbank
   (API-Keys, Einstellungen, Admin-Konto) wird gesichert. Nur im lokalen Netz
   bzw. hinter einem VPN betreiben.
-releaseNotes: ""
+releaseNotes: "1.4.0 - What's Changed fix(images): bound fanart/TMDB image downloads and stop cached posters waiting on fanart by @PNRxA in https://github.com/PNRxA/openposterdb/pull/81 feat: add independent font size setting for rating badges by @PNRxA in https://github.com/PNRxA/openposterdb/pull/82 Full Changelog : https://github.com/PNRxA/openposterdb/compare/v1.3.0...v1.4.0"
 developer: PNRxA
 website: https://openposterdb.com
 dependencies: []
