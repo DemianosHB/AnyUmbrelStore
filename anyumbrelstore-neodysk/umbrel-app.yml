@@ -39,6 +39,14 @@ description: >-
   eigenes Login geschützt. Nur im lokalen Netz bzw. hinter einem VPN
   betreiben.
 releaseNotes: >-
+  v2.0.2 - (2026-12-01) Features vfs: make the decoded-metadata cache size a performance
+  setting (f0ffedf) Bug Fixes arr: cache the probed API version per instance and page
+  larger queues further (bd85faa) arr: fewer API probes per operation and full reads of
+  large Arr queues (8a6713b) ci: bump rust/version.txt via version-file, not extra-files
+  (7beaa33) ci: bump rust/version.txt via version-file, not extra-files (b734636) ci:
+  point release-please at the dotted .release-please-config.json (cfc36d6) ci: point
+  release-please at the dotted .release-please-config.json (c104de4) ci: read issue number
+  from gh i …
   v2.0.1 - Bug-fix release for NeoDysk 2.x (the Rust rewrite). Docker image:
   ghcr.io/demianoshb/neodysk-rust:v2.0.1 (linux/amd64 + linux/arm64), also tagged latest.
   Changes since v2.0.0 fix(vfs): tear down the reader when a session is closed — a stream
