@@ -10,8 +10,9 @@ the new tag. This script closes that gap for every app changed in the PR:
   the working tree (old vs. new image tags/digests per service)
 * fetches the upstream GitHub release notes between the old and the new
   tag (GitHub compare API as fallback when the repo has no releases)
-* prepends a changelog entry to ``releaseNotes`` in the app's
-  umbrel-app.yml (running history, most recent entry first)
+* replaces ``releaseNotes`` in the app's umbrel-app.yml with the
+  notes of the new version (only the latest entry is kept, older entries
+  are dropped so the manifest does not grow with every update)
 * syncs the app's version cell in the README table with the manifest
   version
 
@@ -73,10 +74,10 @@ def scan_breaking(text):
         hits.append("conventional-commit (BREAKING CHANGE / !)")
     return hits
 
-# Length caps so the umbrel-app.yml stays readable (Umbrel renders releaseNotes
-# as one paragraph): the new entry itself, and the whole resulting value.
+# Length cap so the umbrel-app.yml stays readable (Umbrel renders releaseNotes
+# as one paragraph): only the new entry's own length is capped. Older entries
+# are dropped entirely, see prepend_release_notes.
 MAX_ENTRY_CHARS = 600
-MAX_VALUE_CHARS = 1900
 
 SERVICE_RE = re.compile(r"^  ([A-Za-z0-9][A-Za-z0-9_-]*):(?:\s|$)")
 IMAGE_LINE_RE = re.compile(r"^\s+image:\s*(\S+)\s*$")
@@ -331,10 +332,10 @@ def find_release_notes(lines):
 
 
 def prepend_release_notes(lines, entry_text, marker):
-    """Add a changelog entry to the manifest lines. Returns new lines or None.
+    """Set the changelog entry in the manifest lines (latest version only).
 
-    Idempotent: returns None when the marker is already part of the current
-    releaseNotes value.
+    Returns new lines or None. Idempotent: returns None when the marker is
+    already part of the current releaseNotes value.
     """
     found = find_release_notes(lines)
     if found:
@@ -353,22 +354,17 @@ def prepend_release_notes(lines, entry_text, marker):
                     if re.match(r"^port:", l)), len(lines) - 1)
         end, is_block, old_text, block_lines = idx, False, "", []
 
-    budget = MAX_VALUE_CHARS - len(entry_text) - 2
-    if len(old_text) > budget:
-        old_text = old_text[:budget].rstrip() + " …"
-
+    # Only the latest version's notes are kept: releaseNotes is replaced, not
+    # appended to, so the manifest does not grow with every update (Umbrel
+    # renders releaseNotes as a single paragraph anyway).
     new_lines = list(lines)
     if is_block:
-        # block value: keep the old lines untouched, only prepend the entry
         wrapped = textwrap.wrap(entry_text, width=88, break_long_words=False,
                                 break_on_hyphens=False) or [""]
         value = ["releaseNotes: >-"]
         value += ["  " + w for w in wrapped]
-        value += block_lines
         new_lines[idx:end] = value
     else:
-        if old_text:
-            entry_text = entry_text + " " + old_text
         escaped = entry_text.replace("\\", "\\\\").replace('"', '\\"')
         new_lines[idx:end] = [f'releaseNotes: "{escaped}"']
     return new_lines
