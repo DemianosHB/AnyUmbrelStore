@@ -4,7 +4,8 @@ storage:
   dataRoot: data
 category: media
 name: InfiniDysk
-version: "1.7.2-Demianos11"
+# renovate: datasource=docker depName=ghcr.io/infinidysk/infinidysk-next extractVersion=^v(?<version>.*)$ versioning=semver
+version: "2.0.0"
 tagline: Usenet-Streaming über ein virtuelles WebDAV-Laufwerk
 description: >-
   InfiniDysk (NzbDAV SuperFork) mountet Usenet-Inhalte als virtuelles
@@ -29,7 +30,15 @@ description: >-
   Hinweis: Die App ist ohne Umbrel-Login im lokalen Netz erreichbar (WebDAV-
   und SABnzbd-Clients senden keine Umbrel-Cookies); InfiniDysk ist über sein
   eigenes Login geschützt. Nur im lokalen Netz bzw. hinter einem VPN betreiben.
+
+  Umstieg von 1.x: v2 verwendet ein eigenes Image (infinidysk-next) und eine neue Datenbank. Config sichern, Dry-Run-Report laut Upstream-Anleitung pruefen, dann Import - kein automatisches In-Place-Upgrade.
 releaseNotes: >-
+  v2.0.0 - Umstieg auf die offizielle Upstream-V2-Linie: Image ghcr.io/infinidysk/infinidysk-next:v2.0.0
+  (Releases: https://github.com/infinidysk/infinidysk/releases). Renovate bumpt Image und
+  Manifest-Version kuenftig automatisch. Achtung: v2 ist ein Rust-Neubau mit neuer Datenbank -
+  das Upgrade von 1.x ist nicht automatisch (Config kopieren, Dry-Run-Report pruefen, Import,
+  siehe Upstream-Release-Notes). Fork-spezifische 1.x-Features (globaler SOCKS5-Outbound-Proxy,
+  Preferred Audio Languages, Stall Negative Marking) entfallen.
   v1.7.2-Demianos11 - Watchtower identity guard fix (fork PR #14): '&' and the localized
   conjunction ("und") now fold onto a shared "and" token on both the canonical and the release
   side, and a release head that is the leading run of canonical title tokens matches (marketing

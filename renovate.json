@@ -31,9 +31,9 @@
       "groupName": "{{parentDir}} app updates"
     },
     {
-      "description": "InfiniDysk (Fork): Renovate deaktiviert - Semver vergleicht Prerelease-Identifier ASCII-lexikalisch, Demianos10 sortiert damit UNTER Demianos9: Updates wuerden nie vorgeschlagen, nach einem manuellen Bump kaeme stattdessen ein Downgrade-PR zurueck. Fork-Releases werden am Release-Tag manuell gebumpt (Store-PR mit Image, Manifest-Version, releaseNotes und README in einem Commit).",
-      "matchPackageNames": ["ghcr.io/demianoshb/infinidysk"],
-      "enabled": false
+      "description": "InfiniDysk: offizielles Upstream-Image der V2-Linie ghcr.io/infinidysk/infinidysk-next (saubere semver-Tags vX.Y.Z) wird von Renovate gebumpt. Das 1.x-Image ghcr.io/infinidysk/infinidysk und der alte Fork ghcr.io/demianoshb/infinidysk werden im Store nicht mehr verwendet.",
+      "matchPackageNames": ["ghcr.io/infinidysk/infinidysk-next"],
+      "enabled": true
     },
     {
       "description": "Watchly (Fork): Renovate deaktiviert - Upstream-Tags des offiziellen Images wuerden als 'Updates' zurueck auf das Stock-Image (ghcr.io/timilsinabimal/watchly) vorschlagen und den Fork-Stand wieder entfernen. Fork-Releases werden am Release-Tag manuell gebumpt (Store-PR mit Image, Manifest-Version, releaseNotes und Compose-Image in einem Commit), Spiegel des InfiniDysk-Musters.",
