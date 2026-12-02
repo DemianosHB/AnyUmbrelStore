@@ -39,6 +39,14 @@ description: >-
   eigenes Login geschützt. Nur im lokalen Netz bzw. hinter einem VPN
   betreiben.
 releaseNotes: >-
+  v2.0.3 - (2026-12-02) Features health: manual library-wide availability scan (241efa7),
+  closes #67 health: manual library-wide availability scan from the Health page (d39570f)
+  network: global bandwidth limit and global connection cap (702fb70) network: global
+  bandwidth limit and global connection cap (90a268b) notifications: outbound webhooks
+  (generic/Gotify/ntfy) for health, repair, watchtower and import events (989fbd1)
+  notifications: user notifications via webhooks, Gotify and ntfy for health, repair,
+  watchtower and import events (2602656) proxy: route NZB fetch through the outbound
+  SOCKS5 proxy (2f …
   v2.0.2 - (2026-12-01) Features vfs: make the decoded-metadata cache size a performance
   setting (f0ffedf) Bug Fixes arr: cache the probed API version per instance and page
   larger queues further (bd85faa) arr: fewer API probes per operation and full reads of
