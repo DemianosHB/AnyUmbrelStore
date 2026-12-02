@@ -120,7 +120,7 @@
   "schedule": [
     "before 5am on monday"
   ],
-  "prCreation": "not-pending",
+  "prCreation": "immediate",
   "prHourlyLimit": 2,
   "prConcurrentLimit": 3,
   "dependencyDashboard": {
