@@ -5,7 +5,7 @@ storage:
 category: media
 name: NeoDysk
 # renovate: datasource=docker depName=ghcr.io/demianoshb/neodysk-rust extractVersion=^v(?<version>.*)$ versioning=semver
-version: "2.0.2"
+version: "2.0.3"
 tagline: Usenet-Streaming über WebDAV/FUSE (Rust-V2-Fork), parallel zur V1-App installierbar
 description: >-
   NeoDysk (Rust-Neubau aus DemianosHB/neodysk, vormals infinidysk, Branch rust) mountet
