@@ -9,23 +9,17 @@ services:
       PROXY_AUTH_ADD: "false"
 
   server:
-    # Eigener Fork-Build (DemianosHB/infinidysk): Upstream-1.x plus
-    # Preferred audio languages (infinidysk/infinidysk#1765) und globaler
-    # SOCKS5-Outbound-Proxy inkl. Bypass-Ausnahmen (v1.7.1-lang4/lang5).
-    # Upstream 1.x ist feature-frozen;
-    # Fork-Releases kommen als vX.Y.Z-DemianosN-Tags.
-    # Renovate ist für dieses Image deaktiviert (semver-Falle beim DemianosN-
-    # Suffix, siehe renovate.json); Fork-Releases werden manuell gebumpt.
-    image: ghcr.io/demianoshb/infinidysk:v1.7.2-Demianos11
+    # Offizielles Upstream-Image der V2-Linie (Rust-Rewrite):
+    # Releases: https://github.com/infinidysk/infinidysk/releases
+    # v2 ist ein eigenes Image (infinidysk-next) mit neuer Datenbank -
+    # das Upgrade von 1.x ist NICHT automatisch (Config kopieren, Dry-Run,
+    # Import; siehe Upstream-Release-Notes). Renovate bumpt Image und
+    # Manifest-Version automatisch (saubere semver-Tags vX.Y.Z).
+    # PUID/PGID wie in V1 weggelassen: das Rust-Binary laeuft als non-root
+    # uid/gid 1000; der Healthcheck steckt im Image selbst.
+    image: ghcr.io/infinidysk/infinidysk-next:v2.0.0
     restart: on-failure
     volumes:
       - ${APP_DATA_DIR}/data:/config
     environment:
-      PUID: "1000"
-      PGID: "1000"
       TZ: Europe/Berlin
-    healthcheck:
-      test: ["CMD", "curl", "-fsSL", "http://localhost:3000/healthz"]
-      interval: 30s
-      retries: 3
-      start_period: 60s
