@@ -5,7 +5,7 @@ storage:
 category: media
 name: NeoDysk
 # renovate: datasource=docker depName=ghcr.io/demianoshb/neodysk-rust extractVersion=^v(?<version>.*)$ versioning=semver
-version: "2.0.4"
+version: "2.0.5"
 tagline: Usenet-Streaming über WebDAV/FUSE (Rust-V2-Fork), parallel zur V1-App installierbar
 description: >-
   NeoDysk (Rust-Neubau aus DemianosHB/neodysk, vormals infinidysk, Branch rust) mountet
@@ -39,12 +39,14 @@ description: >-
   eigenes Login geschützt. Nur im lokalen Netz bzw. hinter einem VPN
   betreiben.
 releaseNotes: >-
-  v2.0.4 - (2026-12-03) Features archive: stream packed RAR members via unrar-rs (#190,
-  part 3) (#235) (55e5591) archive: stream ZIP releases with stored or deflate-compressed
-  members directly (#232) (d75ff66) play: stream archive-packed releases directly when
-  header inspection fits the play budget (#229) (808e9eb) Bug Fixes stream: heal an
-  untrusted layout from a provider quorum's posted geometry (#234) (dbd1aa3) ui: make "Add
-  webhook" work on plain-HTTP LAN addresses (#231) (4cce05d)
+  v2.0.5 - (2026-12-03) Features auth: roles plus a dedicated read-only WebDAV credential
+  (#254) (891a289) backup: automated backup and restore for PostgreSQL (#255) (1f1a0d0)
+  Bug Fixes deps: update infinidysk-fuse to 0.12.0 (upstream #2020) (#246) (3c17212)
+  health: port upstream repair-blocklist and playback-damage fixes #2007, #2023 (#248)
+  (ee80034) health: retry saving playback holes from a fresh read (#261) (d99b423) mount:
+  port upstream container-warning and background-request fixes #2027, #2030 (#250)
+  (4103418) queue: document the whole-body read at import as the accepted ceiling (#267)
+  (03d2d32) q …
 developer: DemianosHB
 website: https://github.com/DemianosHB/neodysk
 dependencies: []
