@@ -13,7 +13,7 @@ name: Gluetun VPN
 # (Regex erlaubt nur Whitespace dazwischen); erfasst nur den Digest
 # und laesst den -pkgN-Suffix unberuehrt.
 # renovate: datasource=docker depName=ghcr.io/qdm12/gluetun currentValue=latest
-version: "sha256:0bf60e9da348609bff2c7d01a83964f2b1e9f1a1aa9facb9a3c994b6c1b05673-pkg3"
+version: "sha256:2007375f8f39570976b89a1ee26ab5aae54d66d3d847defbe0cc04011a5caff0-pkg3"
 tagline: VPN-Client-Container mit eingebautem Web-Interface
 description: >-
   Leichter VPN-Client-Container mit Unterstützung für viele Anbieter,
@@ -46,7 +46,7 @@ repo: https://github.com/passteque/gluetun
 support: https://github.com/passteque/gluetun/issues
 releaseNotes: >-
   Automatische(s) Digest-Update(s) (Renovate): ghcr.io/qdm12/gluetun:latest
-  sha256:588669f087af → sha256:0bf60e9da348.
+  sha256:0bf60e9da348 → sha256:2007375f8f39.
 # Wechsel von 8010 auf 30126: Port 8010 kollidiert mit dem Ryot-Paket
 # aus mathieuletyrant/umbrel-community-app-store (mathieu-ryot).
 port: 30126
