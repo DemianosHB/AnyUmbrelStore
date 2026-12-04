@@ -43,7 +43,7 @@ services:
       APP_PORT: 8080
 
   nuvio-fetch:
-    image: docker.io/library/alpine:3.24
+    image: docker.io/library/alpine:3.25
     restart: "no"
     environment:
       # Upstream publishes no releases/tags; pin the revision here.
