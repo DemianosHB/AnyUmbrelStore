@@ -23,11 +23,8 @@ dependencies: []
 repo: https://github.com/NuvioMedia/self-host
 support: https://github.com/NuvioMedia/self-host/issues
 releaseNotes: >-
-  0.1.6 - Dependency-Update der One-Shot-Services (Renovate): alpine
-  3.24 -> 3.25 (nuvio-fetch). Keine funktionalen Aenderungen am
-  Supabase-Stack (bleibt versionengekoppelt an den gepinnten
-  NuvioMedia/self-host-Commit). Keine Neu-Installation erforderlich,
-  ein App-Update genuegt.
+  3.25 - Update des Docker-Images auf 3.25. Keine automatisierten Release-Notes abrufbar –
+  Details: https://github.com/docker-library/alpine/releases.
 port: 30122
 gallery: []
 path: ""
