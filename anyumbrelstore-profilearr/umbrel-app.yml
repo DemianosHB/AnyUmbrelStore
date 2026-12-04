@@ -5,7 +5,7 @@ storage:
 category: media
 name: Profilarr
 # renovate: datasource=docker depName=ghcr.io/dictionarry-hub/profilarr versioning=semver
-version: "2.3.1+pkg1"
+version: "2.3.1+pkg2"
 tagline: Qualitätsprofile für Radarr und Sonarr verwalten
 description: >-
   Profilarr hilft dir, Qualitätsprofile und Custom Formats für Radarr
@@ -18,6 +18,13 @@ dependencies: []
 repo: https://github.com/Dictionarry-Hub/profilarr
 support: https://github.com/Dictionarry-Hub/profilarr/issues
 releaseNotes: >-
+  2.3.1+pkg2 - Packaging-Fix Port-Kollision: Web-UI-Port von 6868 auf
+  30133 geaendert, da Port 6868 inzwischen von der offiziellen
+  Romarr-App (getumbrel/umbrel-apps) belegt wird und der App Store
+  Check deshalb jeden PR blockierte. Container-interner Port
+  unveraendert, Profilarr-Image unveraendert (2.3.1).
+  Neue Web-UI-Adresse: umbrel.local:30133.
+
   2.3.1+pkg1 - Packaging-Fix Split-Brain-Sweep: PARSER_HOST adressiert
   den Parser jetzt ueber den eigenen Container-Namen
   (anyumbrelstore-profilearr_parser_1) statt des bare Service-Namens
@@ -41,7 +48,7 @@ releaseNotes: >-
   Added an app icon, storage.dataRoot for umbrelOS 2.0 external
   drives, and aligned the manifest with the umbrel packaging
   conventions. Version suffix +patch1 marks this packaging update.
-port: 6868
+port: 30133
 gallery: []
 path: ""
 defaultUsername: ""
