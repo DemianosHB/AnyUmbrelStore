@@ -39,14 +39,14 @@ description: >-
   eigenes Login geschützt. Nur im lokalen Netz bzw. hinter einem VPN
   betreiben.
 releaseNotes: >-
-  v2.0.5 - (2026-12-03) Features auth: roles plus a dedicated read-only WebDAV credential
-  (#254) (891a289) backup: automated backup and restore for PostgreSQL (#255) (1f1a0d0)
-  Bug Fixes deps: update infinidysk-fuse to 0.12.0 (upstream #2020) (#246) (3c17212)
-  health: port upstream repair-blocklist and playback-damage fixes #2007, #2023 (#248)
-  (ee80034) health: retry saving playback holes from a fresh read (#261) (d99b423) mount:
-  port upstream container-warning and background-request fixes #2027, #2030 (#250)
-  (4103418) queue: document the whole-body read at import as the accepted ceiling (#267)
-  (03d2d32) q …
+  v2.1.0 - (2026-12-04) Features api: coalesce followers of a direct-streamed play link
+  onto the leader's winner (7a84b12) api: count direct play streams as their own delivery
+  kind (6a738a1) api: direct play streams show up as their own delivery kind in reads and
+  stats (#310) (6a738a1) api: double-clicks on a play link no longer re-run the whole
+  candidate verification (#308) (7a84b12) api: watchtower lists with tvdb/tmdb/mal/anilist
+  ids now expand and resolve like IMDb ids (#313) (f16461b) api: watchtower resolves
+  non-IMDb content ids via Wikidata before episode enumeration (#80) (f16461b) providers:
+  pau …
 developer: DemianosHB
 website: https://github.com/DemianosHB/neodysk
 dependencies: []
