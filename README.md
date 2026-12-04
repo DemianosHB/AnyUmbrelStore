@@ -21,7 +21,7 @@ A [community app store](https://github.com/getumbrel/umbrel-community-app-store)
 | App | ID | Version | Category | Port |
 |---|---|---|---|---|
 | [Gluetun VPN](https://github.com/passteque/gluetun) | `anyumbrelstore-gluetun` | latest (Dev) | Networking | 30126 |
-| [Profilarr](https://github.com/Dictionarry-Hub/profilarr) | `anyumbrelstore-profilearr` | 2.3.1+pkg1 | Media | 6868 |
+| [Profilarr](https://github.com/Dictionarry-Hub/profilarr) | `anyumbrelstore-profilearr` | 2.3.1+pkg2 | Media | 30133 |
 | [Paperless Backup](https://github.com/DemianosHB/AnyUmbrelStore/tree/master/anyumbrelstore-paperless-backup) | `anyumbrelstore-paperless-backup` | 2.4.1.2 | Files | 39120 |
 | [AIOStreams](https://github.com/Viren070/AIOStreams) | `anyumbrelstore-aiostreams` | 2.38.1 | Media | 30124 |
 | [Nuvio Backend](https://github.com/NuvioMedia/self-host) | `anyumbrelstore-nuvio-backend` | 0.1.5+pkg1 | Media | 30122 |
@@ -47,7 +47,7 @@ Gluetun follows the **dev channel** (`latest`, digest-pinned) because the built-
 
 ### Profilarr
 
-Create, test and sync quality profiles and custom formats for Radarr and Sonarr – including an integrated parser for testing profiles. Since packaging version 2.3.1+pkg1, the parser service is likewise addressed via its unique container name (see the Watchly section for the background).
+Create, test and sync quality profiles and custom formats for Radarr and Sonarr – including an integrated parser for testing profiles. Since packaging version 2.3.1+pkg1, the parser service is likewise addressed via its unique container name (see the Watchly section for the background). Since packaging version 2.3.1+pkg2, the web UI runs on port 30133 instead of 6868, because port 6868 is now used by the official Romarr app.
 
 ### Paperless Backup
 
