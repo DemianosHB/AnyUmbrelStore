@@ -36,12 +36,14 @@ description: >-
   im Manifest-Token bzw. Proxy-Authorization). Nur im lokalen Netz bzw.
   hinter einem VPN betreiben.
 releaseNotes: >-
-  Packaging-Patch (kein Image-Bump, weiterhin 0.105.4): RAM-/Disk-Deckel
-  gegen den Vorfall vom 04.11.2026 (Box-Freeze nach StremThru-Installation
-  durch 4,5 GB RAM-Peak + 27 GB Disk-Writes in 2 h) - mem_limit 1500m,
-  GOMEMLIMIT 1GiB, STREMTHRU_PEER_FLAG lazy,no_spill_torz (kein eager
-  Bulk-Pull von der öffentlichen Peer-Instanz), Torz-Torrentfile-Cache
-  64MB.
+  0.106.0 - (2026-12-05) Features media_info: add track index, audio bitrate/sample rate
+  and video bit depth (5c50ccc) media_info: improve bit depth detection and fill rd track
+  details (81d4764) Bug Fixes core: handle ipv6 in x-forwarded-for (e455990) magnet_cache:
+  refresh stale rows on touch (8d95700) shared: reject proxy link token for unknown user
+  (c538b9d) store/alldebrid: add missing error codes (f747f88) store/alldebrid: send
+  errors with an error status (9a218af) store/debridlink: clamp negative offset and limit
+  in list (653faab) store/debridlink: exact total items on the last page (256e29d) store/o
+  …
 developer: MunifTanjim
 website: https://stremthru.13377001.xyz
 dependencies: []
