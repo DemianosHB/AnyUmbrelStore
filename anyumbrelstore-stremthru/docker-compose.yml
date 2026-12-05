@@ -12,7 +12,7 @@ services:
       PROXY_AUTH_WHITELIST: "/stremio/*,/v0/*"
 
   server:
-    image: muniftanjim/stremthru:0.105.4
+    image: muniftanjim/stremthru:0.106.0
     restart: on-failure
     # Nicht-root-Betrieb: Umbrel legt die App-Daten als 1000:1000 an;
     # StremThru (Go-Binary + tini) braucht keine Root-Rechte, nur

@@ -5,7 +5,7 @@ storage:
 category: media
 name: StremThru
 # renovate: datasource=docker depName=muniftanjim/stremthru versioning=semver
-version: "0.105.4+patch1"
+version: "0.106.0"
 tagline: Debrid-Companion für Stremio und Nuvio (Torz, Store, Stream-Proxy)
 description: >-
   StremThru ist ein selbst gehosteter Companion für Stremio und Nuvio: Es
