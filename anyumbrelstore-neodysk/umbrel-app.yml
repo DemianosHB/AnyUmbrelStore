@@ -5,7 +5,7 @@ storage:
 category: media
 name: NeoDysk
 # renovate: datasource=docker depName=ghcr.io/demianoshb/neodysk-rust extractVersion=^v(?<version>.*)$ versioning=semver
-version: "2.2.0"
+version: "2.3.0"
 tagline: Usenet-Streaming über WebDAV/FUSE (Rust-V2-Fork), parallel zur V1-App installierbar
 description: >-
   NeoDysk (Rust-Neubau aus DemianosHB/neodysk, vormals infinidysk, Branch rust) mountet
@@ -39,12 +39,12 @@ description: >-
   eigenes Login geschützt. Nur im lokalen Netz bzw. hinter einem VPN
   betreiben.
 releaseNotes: >-
-  v2.2.0 - Highlights in 2.2.0 N/A (CI-only change; future v2* releases will link their
-  Docker image automatically) (#332) The wiki now has plain-language guides for
-  non-technical users — what neodysk is, a glossary, prerequisites and costs, system
-  requirements, everyday usage, secure remote access, accounts, notifications, updates and
-  backups, an FAQ and a support overview — and no longer links to the upstream Discord
-  server. …
+  v2.3.0 - Highlights in 2.3.0 RAR archives whose inner file is renamed after the first
+  volume now import correctly instead of failing with "RAR volumes are missing". (#373)
+  The SQLite database is fully closed on shutdown, so no -wal file is left behind when the
+  database files are moved by a restore or a rollback. (#374) A provider connection that
+  answers with the wrong article is now detected and replaced, so downloads can no longer
+  silently pick up wrong data. …
 developer: DemianosHB
 website: https://github.com/DemianosHB/neodysk
 dependencies: []
