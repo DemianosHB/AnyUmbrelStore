@@ -17,7 +17,7 @@ services:
     # Manifest-Version automatisch (saubere semver-Tags vX.Y.Z).
     # PUID/PGID wie in V1 weggelassen: das Rust-Binary laeuft als non-root
     # uid/gid 1000; der Healthcheck steckt im Image selbst.
-    image: ghcr.io/infinidysk/infinidysk-next:v2.0.0
+    image: ghcr.io/infinidysk/infinidysk-next:v2.1.0
     restart: on-failure
     volumes:
       - ${APP_DATA_DIR}/data:/config

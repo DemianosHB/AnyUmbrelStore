@@ -5,7 +5,7 @@ storage:
 category: media
 name: InfiniDysk
 # renovate: datasource=docker depName=ghcr.io/infinidysk/infinidysk-next extractVersion=^v(?<version>.*)$ versioning=semver
-version: "2.0.0"
+version: "2.1.0"
 tagline: Usenet-Streaming über ein virtuelles WebDAV-Laufwerk
 description: >-
   InfiniDysk (NzbDAV SuperFork) mountet Usenet-Inhalte als virtuelles
@@ -33,97 +33,14 @@ description: >-
 
   Umstieg von 1.x: v2 verwendet ein eigenes Image (infinidysk-next) und eine neue Datenbank. Config sichern, Dry-Run-Report laut Upstream-Anleitung pruefen, dann Import - kein automatisches In-Place-Upgrade.
 releaseNotes: >-
-  v2.0.0 - Umstieg auf die offizielle Upstream-V2-Linie: Image ghcr.io/infinidysk/infinidysk-next:v2.0.0
-  (Releases: https://github.com/infinidysk/infinidysk/releases). Renovate bumpt Image und
-  Manifest-Version kuenftig automatisch. Achtung: v2 ist ein Rust-Neubau mit neuer Datenbank -
-  das Upgrade von 1.x ist nicht automatisch (Config kopieren, Dry-Run-Report pruefen, Import,
-  siehe Upstream-Release-Notes). Fork-spezifische 1.x-Features (globaler SOCKS5-Outbound-Proxy,
-  Preferred Audio Languages, Stall Negative Marking) entfallen.
-  v1.7.2-Demianos11 - Watchtower identity guard fix (fork PR #14): '&' and the localized
-  conjunction ("und") now fold onto a shared "and" token on both the canonical and the release
-  side, and a release head that is the leading run of canonical title tokens matches (marketing
-  subtitles the scene drops, e.g. "Feuer & Flamme - Mit Feuerwehrmaennern im Einsatz" vs
-  "Feuer.und.Flamme.S10E07"); the prefix rule is one-directional (spin-offs like
-  "Law.and.Order.SVU" stay rejected) and single-token heads are excluded. The watchtower identity
-  guard is skipped for tvdbid-anchored queries: the indexer already scopes those by ID, and the
-  name re-check rejected valid releases wholesale (series:tt7995922 was stuck on "No releases
-  found" while the same profile search returned four candidates without the guard; localised
-  release names like "Der.Fall.Karen.Read" for "The Trials of Karen Read" pass again too).
-  No config delta, all defaults unchanged. Fork release on v1 @ e739af3, image
-  ghcr.io/demianoshb/infinidysk:v1.7.2-Demianos11 (multi-arch amd64/arm64, also pushed as
-  :latest).
-  v1.7.2-Demianos10 - Read-ahead repair now covers the play path too (fork
-  PR #13): the /view GET endpoint (GetWebdavItemController) additionally
-  publishes the read-ahead options, so the actual player stream of the Watchdog
-  play flow widens its prefetch just like the WebDAV mount once
-  repair.readahead.enabled is on. Watchdog-safe: candidate downloads and
-  pre-verify structurally never see the request-scoped options; two new guard
-  tests pin the invariant. No config delta vs Demianos9: read-ahead stays
-  opt-in (default off), all defaults unchanged. Fork release on v1 @ a92c780,
-  image ghcr.io/demianoshb/infinidysk:v1.7.2-Demianos10 (multi-arch amd64/arm64,
-  also pushed as :latest).
-  v1.7.2-Demianos9 - v1.7.2-Demianos9: — fork release on v1 @ 2ff6cf36 Image:
-  ghcr.io/demianoshb/infinidysk:v1.7.2-Demianos9 (also pushed as :latest, multi-arch
-  amd64/arm64) Highlights Read-ahead PAR2 repair (opt-in) — PR #10. New settings
-  repair.readahead.enabled (default off) and repair.readahead.window-seconds (default 45,
-  range 5–600) in Settings → Repairs → "PAR2 gap repair" (ENV overlay NZBDAV_CONFIG REPAIR
-  READAHEAD ). Requires PAR2 gap repair (repair.par2-enabled). …
-  v1.7.1-Demianos7 - Commits: feat(ui): expose play stall negative marking settings in the
-  watchdog tab; Merge pull request #8 from DemianosHB/feat/ui-stall-marking-settings
-  v1.7.1-Demianos6 - Fork-Update (Fork-PRs #6/#7): Opt-in Stall Negative
-  Marking gegen Serving-Stall-Loops des Watchdogs - neue Einstellungen
-  play.stall-negative-marking-enabled und play.stall-negative-marking-minutes
-  (TTL, Default 15 min, Feature Default aus): Kandidaten, die im Serving
-  abbrechen (streaming-write-timeout), werden advisory negativ markiert
-  (eigener Cache, getrennt vom Queue-Failure-Negative-Cache) und im
-  Watchdog-Failover uebersprungen, solange die Markierung warm ist - die
-  Skips bleiben Watchdog-sichtbar. Fail-open: Sind ALLE nicht permanent
-  ausgeschlossenen Kandidaten stall-markiert, ignoriert der Walk die Marks
-  komplett, die Kandidatenliste kann dadurch nie leeren; transiente Stalls
-  heilen ueber den TTL (Default 15 min). Hintergrund (Vorfall 22.11.2026,
-  HMT/Silo): Der Player-Retry-Loop loeste bei jedem Retry denselben
-  gestallten Winner erneut auf und stallte erneut im Serving (5x dieselbe
-  Watchdog-Gruppe). Zusaetzlich interne API-Bereinigung (Fork-PR #7):
-  SabBaseResponse zieht in den NzbWebDAV.Api-Root-Namespace (loest die
-  Architektur-Regel NonApiCodeDoesNotDependOnControllers), Wire-Format
-  unveraendert.
-  v1.7.1-lang5 - Fork-Update (Fork-PR #5): Konfigurierbare Ausnahmen
-  fuer den globalen SOCKS5-Outbound-Proxy - neue Einstellung
-  general.socks5-proxy-bypass (Settings -> General, ENV
-  NZBDAV_CONFIG__GENERAL__SOCKS5_PROXY_BYPASS): Hostnamen, Domain-Suffixe
-  (.lan bzw. *.lan), IPs, CIDR-Bereiche oder * koennen vom Proxy
-  ausgenommen werden. Zusaetzlich enthalten: Upstream-v1-Dependabot-Bumps
-  (#1842-#1846).
-  v1.7.1-lang4+pkg1 - Re-Release des Image-Bumps: PR #78 hatte die
-  Manifest-Version bereits auf 1.7.1-lang4 angehoben, ohne das Compose-Image
-  mitzuziehen; Umbrel erkennt Updates nur an der String-Ungleichheit der
-  Version. Dieses Paket liefert nun tatsaechlich das Image
-  ghcr.io/demianoshb/infinidysk:v1.7.1-lang4 (SOCKS5-Outbound-Proxy +
-  Audio-Sprachen-UI) mit einer neuen Versionsnummer aus. Kein Reinstall
-  noetig, ein App-Update genuegt.
-  v1.7.1-lang4 - Fork-Update (Fork-PRs #3/#4): Prozessweiter SOCKS5-Outbound-Proxy
-  (general.socks5-proxy in Settings -> General inkl. "Test proxy"-Button;
-  tunnelt NNTP- und HTTP-Verbindungen, z. B. ueber den Gluetun-SOCKS5-Proxy
-  auf Port 1080; DNS remote, TLS Ende-zu-Ende, Loopback und einzelne
-  Docker-Namen bleiben direkt, per-Indexer-Proxy-Einstellungen haben
-  Vorrang, Standard aus) sowie Settings-UI fuer die bevorzugten
-  Audio-Sprachen (Settings -> Profiles -> "Preferred audio languages",
-  geordnete Liste z. B. de, en; Bias, kein Filter).
-  v1.7.1-lang3 - Watchdog-Failover-Sortierung im Fork: Der
-  Play-Failover des Watchdogs (ProfilePlayController, Fork-PR #2,
-  Commit 0e957d0) folgt nicht mehr blind der von AIOStreams
-  gemeldeten Reihenfolge, sondern reiht die Fallback-Kandidaten
-  nach den Profil-Einstellungen neu: zuerst Sprache
-  (PreferredAudioLanguages), dann Aufloesung und Quelle
-  (QualitySort: ResolutionAndSource), dann Subtitle-Bias und
-  Client-Reihenfolge. Das angeklickte Release bleibt Position 1,
-  fremdsprachige Releases werden nie entfernt, nur herabgestuft
-  (fail-open); ohne Profil-Einstellungen bleibt das Verhalten
-  exakt wie vorher. Fork: github.com/DemianosHB/infinidysk
-  (Branch v1), Release v1.7.1-lang3. Zukünftige Fork-Updates
-  erscheinen als vX.Y.Z-langN-Tags; Renovate bumpt Image und
-  Manifest-Version gebündelt (Annotation mit benannter
-  extractVersion-Gruppe).
+  v2.1.0 - (2026-12-06) Features api: find the admin API reference from Settings, with an
+  optional API browser (#2089) (c5f02f7) api: the admin API tells how each install gets a
+  newer version (#2085) (91a3996) health: stop repeated automatic replacements of the same
+  episode or movie, and show whether a replacement passed its health check (#2019)
+  (28f4954) nntp: route every Usenet provider connection through an optional SOCKS5 proxy
+  (#2021) (7e1053a) queue: add a maintenance job to remove unread downloads in unowned
+  categories (#2056) (b4c7688) queue: stored RAR volumes inside an encrypted 7z now import
+  a …
 developer: InfiniDysk
 website: https://www.infinidysk.com
 dependencies: []
