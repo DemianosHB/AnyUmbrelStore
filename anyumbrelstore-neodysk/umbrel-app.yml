@@ -39,12 +39,12 @@ description: >-
   eigenes Login geschützt. Nur im lokalen Netz bzw. hinter einem VPN
   betreiben.
 releaseNotes: >-
-  v2.4.0 - Highlights in 2.4.0 Media servers like Plex now find subtitles directly on the
-  neodysk mount: sidecar sub files and subtitles embedded in MKV videos show up as their
-  own files next to the video (Movie.de.srt), streamed on demand without downloading the
-  video first. Stremio/Nuvio/AIOstreams players additionally get subtitle selection
-  through the addon's new subtitles resource — installed exactly as before, as a custom
-  addon. …
+  v2.5.0 - Highlights in 2.5.0 Playback now rescues a slow article before it is needed:
+  when a provider stops answering for a segment that is coming up, neodysk fetches it
+  again in parallel, so the picture no longer freezes for several seconds when playback
+  reaches it. (#474) The Traces page now shows how fast each article arrives from your
+  providers and how many arrived at the same time, so a slow article can be told apart
+  from a provider that simply splits its bandwidth over several connections. …
 developer: DemianosHB
 website: https://github.com/DemianosHB/neodysk
 dependencies: []
