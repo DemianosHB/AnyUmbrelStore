@@ -14,7 +14,7 @@ environment:
 category: media
 name: AIOStreams
 # renovate: datasource=docker depName=ghcr.io/viren070/aiostreams extractVersion=^v?(?<version>.*)$ versioning=semver
-version: "2.38.1"
+version: "2.39.0"
 tagline: Stremio-Super-Addon - Addons, Debrid und Usenet in einer Stream-Liste
 description: >-
   AIOStreams bündelt Stremio-Addons und Debrid-/Usenet-Dienste (z. B. TorBox,
@@ -39,23 +39,14 @@ description: >-
   App-Einstellungen auf die IP-URL umstellen. Nur im lokalen Netz bzw.
   hinter einem VPN betreiben.
 releaseNotes: >-
-  v2.38.1 - (2026-11-14) Bug Fixes watch-state: keep one row per item in pulled watch
-  state (74eb37d)
-  v2.38.0 - (2026-11-14) Features core: add a background lane and an abort signal to
-  catalog walks (71603f4) core: add an Xtream builtin (283dc42) core: build Live TV
-  channels and programmes from live catalogs (ee60ccd) core: combine back-to-back variant
-  selectors (d69009a) core: keep the programmes of guide catalogs (99ae11d) core: look up
-  a film's anime ids from the anime database (4ac9da6) core: mark the Live TV view as
-  grouping channels by its genres (d01f75c) core: play programmes from their channel's
-  archive (652f5a4) core: read Live TV guides by channel id (07a8812) core: read the
-  guide's catch-up …
-  2.37.0+patch1 - RAM-Stabilität nach Proxy-Streaming-Diagnose (2026-10-30):
-  Der Node-Heap wuchs nach 4K-Proxy-Streams auf ~4 GB und wurde nicht ans OS
-  zurückgegeben. Fixes: NODE_OPTIONS --max-old-space-size=2560 zwingt V8 zu
-  aggressivem GC vor dem Limit; mem_limit 4g als cgroup-Deckel, damit im
-  Notfall nur diese App neu startet statt eines host-weiten OOM-Kills.
-  Kein Image-Bump (weiter AIOStreams v2.37.0); UmbrelOS liefert das Update
-  über den Versions-String aus.
+  v2.39.0 - (2026-12-09) Features accept @&lt;profile&gt; in the variant selector
+  (8fb2ef4) add a hero band and backgroundVideo to collection pages (ceb6086) add an addon
+  background to the Stremio manifest (7a03cac) add settings for everyone and let the owner
+  change other profiles' settings (fac6866) builtins/nab: cache empty search results
+  briefly (#1256) (7b36924) builtins/nab: write URLs the way the preset's client does
+  (d4fe34e) builtins/xtream: add a tested endpoint option and test the Xtream login with
+  it (ea65dec) builtins: add .torrent lookup modes and upload .torrent files (0d0fd38)
+  builtins: add …
 developer: Viren070
 website: https://docs.aiostreams.viren070.me
 dependencies: []
