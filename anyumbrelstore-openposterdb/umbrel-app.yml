@@ -26,7 +26,7 @@ environment:
 category: media
 name: OpenPosterDB
 # renovate: datasource=docker depName=pnrxa/openposterdb versioning=semver
-version: "1.4.0"
+version: "1.4.1"
 tagline: Self-hosted Rating-Poster-Service (Drop-in-Alternative zu RPDB) für Stremio und Nuvio
 description: >-
   OpenPosterDB generiert Poster, Logos, Backdrops und Episode-Stills mit
