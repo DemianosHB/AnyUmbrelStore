@@ -16,7 +16,7 @@ services:
       PROXY_AUTH_ADD: "false"
 
   server:
-    image: pnrxa/openposterdb:1.4.0
+    image: pnrxa/openposterdb:1.4.1
     restart: on-failure
     # Der Upstream-Entrypoint chownt /data/cache und /data/db auf den
     # opdb-User und dropped danach die Privilegien - kein user: erzwingen.
