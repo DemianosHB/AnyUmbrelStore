@@ -308,7 +308,7 @@ services:
         condition: service_healthy
 
   nuvio-seed:
-    image: docker.io/curlimages/curl:8.23.0
+    image: docker.io/curlimages/curl:8.24.0
     restart: "no"
     env_file: ${APP_DATA_DIR}/data/nuvio.env
     volumes:
