@@ -30,7 +30,7 @@ environment:
 category: media
 name: XRDB
 # renovate: datasource=docker depName=ghcr.io/ibbylabs/xrdb extractVersion=^v?(?<version>.*)$ versioning=semver
-version: "3.155.1"
+version: "3.156.0"
 tagline: Artwork-Engine mit Rating-Badges fuer Stremio und Nuvio (fanart-faehige Alternative zu RPDB)
 description: >-
   XRDB rendert Poster, Backdrops, Thumbnails und Logos mit Rating-Badges
@@ -69,7 +69,7 @@ description: >-
   Clients nutzen die XRDB-URL-Patterns. Der Render-Cache ist vom Backup
   ausgenommen (regenerierbar), die SQLite-Profile-DB wird gesichert. Nur im
   lokalen Netz bzw. hinter einem VPN betreiben.
-releaseNotes: "v3.155.1 - (2026-12-04) Fixed profiles: rate-limit setting a password on a passwordless profile (294c863) render: keep cover resizes of extreme-aspect art to the crop (be7f24f) server: bound the unnamed sweep detector's per-caller state (1ad4a8e)"
+releaseNotes: "v3.156.0 - (2026-12-10) Added ratings: owner-key parking and background fetch for held titles (52d7cc7) server: count no-UA callers per CF-Worker zone and log it (86daf39) warm: set how many renders cache warming runs at once (FR-248) (981cefe) Fixed logging: log no-rating empty badges and skipped suppliers at debug (6411246)"
 developer: IbbyLabs
 website: https://extendedratings.com
 dependencies: []
