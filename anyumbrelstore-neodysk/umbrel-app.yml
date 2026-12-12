@@ -39,12 +39,12 @@ description: >-
   eigenes Login geschützt. Nur im lokalen Netz bzw. hinter einem VPN
   betreiben.
 releaseNotes: >-
-  v2.5.0 - Highlights in 2.5.0 Playback now rescues a slow article before it is needed:
-  when a provider stops answering for a segment that is coming up, neodysk fetches it
-  again in parallel, so the picture no longer freezes for several seconds when playback
-  reaches it. (#474) The Traces page now shows how fast each article arrives from your
-  providers and how many arrived at the same time, so a slow article can be told apart
-  from a provider that simply splits its bandwidth over several connections. …
+  v2.6.0 - Highlights in 2.6.0 The best-practice recommendations for your settings now
+  have a page of their own, reachable from the sidebar and from a counter on the Settings
+  page, so they no longer push the settings themselves off the screen. (#516) Read traces
+  now show how long each article really took to arrive. Before, any article that needed
+  more than about four seconds showed the same fixed number, so the Traces page could not
+  tell which article was slow. …
 developer: DemianosHB
 website: https://github.com/DemianosHB/neodysk
 dependencies: []
