@@ -14,7 +14,7 @@ environment:
 category: media
 name: AIOStreams
 # renovate: datasource=docker depName=ghcr.io/viren070/aiostreams extractVersion=^v?(?<version>.*)$ versioning=semver
-version: "2.39.0"
+version: "2.39.1"
 tagline: Stremio-Super-Addon - Addons, Debrid und Usenet in einer Stream-Liste
 description: >-
   AIOStreams bündelt Stremio-Addons und Debrid-/Usenet-Dienste (z. B. TorBox,
@@ -39,14 +39,11 @@ description: >-
   App-Einstellungen auf die IP-URL umstellen. Nur im lokalen Netz bzw.
   hinter einem VPN betreiben.
 releaseNotes: >-
-  v2.39.0 - (2026-12-09) Features accept @&lt;profile&gt; in the variant selector
-  (8fb2ef4) add a hero band and backgroundVideo to collection pages (ceb6086) add an addon
-  background to the Stremio manifest (7a03cac) add settings for everyone and let the owner
-  change other profiles' settings (fac6866) builtins/nab: cache empty search results
-  briefly (#1256) (7b36924) builtins/nab: write URLs the way the preset's client does
-  (d4fe34e) builtins/xtream: add a tested endpoint option and test the Xtream login with
-  it (ea65dec) builtins: add .torrent lookup modes and upload .torrent files (0d0fd38)
-  builtins: add …
+  v2.39.1 - (2026-12-12) Bug Fixes builtins: apply .torrent lookups to private trackers'
+  results (d21c964) debrid: keep qBittorrent's first and last pieces ahead of the played
+  file (41618b0), closes #2135 usenet: finish the import of a resolve that lost its
+  failover race (98e4313) Performance Improvements update aiostreams-engine to v1.2.8
+  (5c2b2ac) update aiostreams-engine to v1.2.9 (3c17e08)
 developer: Viren070
 website: https://docs.aiostreams.viren070.me
 dependencies: []
