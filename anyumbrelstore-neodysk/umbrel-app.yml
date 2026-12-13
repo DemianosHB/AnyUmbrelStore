@@ -39,11 +39,13 @@ description: >-
   eigenes Login geschützt. Nur im lokalen Netz bzw. hinter einem VPN
   betreiben.
 releaseNotes: >-
-  v2.7.0 - Highlights in 2.7.0 Very long file names that shorten to a reserved Windows
-  name (CON, AUX, …) are now renamed safely. (#636) A malformed 7z archive can no longer
-  make the server run out of memory or crash the import. (#638) Damaged or malicious PAR2
-  files no longer cause long CPU spikes. (#637) After moving from altmount, existing
-  altmount symlinks and STRM links keep playing until they are replaced. …
+  v2.7.1 - Highlights in 2.7.1 New guide "Streaming only" explains how to go from install
+  to playing a stream in a Stremio-based app without any Arr apps. The setup wizard's last
+  step now links to it. (#691) The first play of a large release that was not fetched in
+  advance no longer fails after 8 seconds. The wait for the NZB is now 30 seconds by
+  default and can be changed in the play settings. (#692) Watchtower and Preflight now
+  wait up to 60 seconds for a release's NZB, so large releases (remuxes, UHD, season
+  packs) are prefetched and verified instead of failing on a slow indexer download. …
 developer: DemianosHB
 website: https://github.com/DemianosHB/neodysk
 dependencies: []
