@@ -69,7 +69,7 @@ description: >-
   Clients nutzen die XRDB-URL-Patterns. Der Render-Cache ist vom Backup
   ausgenommen (regenerierbar), die SQLite-Profile-DB wird gesichert. Nur im
   lokalen Netz bzw. hinter einem VPN betreiben.
-releaseNotes: "v3.156.0 - (2026-12-10) Added ratings: owner-key parking and background fetch for held titles (52d7cc7) server: count no-UA callers per CF-Worker zone and log it (86daf39) warm: set how many renders cache warming runs at once (FR-248) (981cefe) Fixed logging: log no-rating empty badges and skipped suppliers at debug (6411246)"
+releaseNotes: "v3.157.0 - (2026-12-12) Added warm: quiet hours for cache warming and the IMDb refresh (FR-248) (415d0cc) Fixed tmdb: a film has no episodes, so its thumbnail uses its own artwork (0e243d7) Documentation variables: quiet hours hold the startup warm only (167344f)"
 developer: IbbyLabs
 website: https://extendedratings.com
 dependencies: []
