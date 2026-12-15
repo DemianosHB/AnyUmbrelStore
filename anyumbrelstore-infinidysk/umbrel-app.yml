@@ -33,14 +33,13 @@ description: >-
 
   Umstieg von 1.x: v2 verwendet ein eigenes Image (infinidysk-next) und eine neue Datenbank. Config sichern, Dry-Run-Report laut Upstream-Anleitung pruefen, dann Import - kein automatisches In-Place-Upgrade.
 releaseNotes: >-
-  v2.1.0 - (2026-12-06) Features api: find the admin API reference from Settings, with an
-  optional API browser (#2089) (c5f02f7) api: the admin API tells how each install gets a
-  newer version (#2085) (91a3996) health: stop repeated automatic replacements of the same
-  episode or movie, and show whether a replacement passed its health check (#2019)
-  (28f4954) nntp: route every Usenet provider connection through an optional SOCKS5 proxy
-  (#2021) (7e1053a) queue: add a maintenance job to remove unread downloads in unowned
-  categories (#2056) (b4c7688) queue: stored RAR volumes inside an encrypted 7z now import
-  a …
+  v2.2.0 - New Import AES-encrypted, nested, and PostgreSQL AltMount installations. Import
+  AltMount libraries, history, and settings into a fresh configuration. Preview migration
+  contents with import-report. View memory breakdowns in Prometheus metrics and support
+  packs. SABnzbd-compatible API is also available at /sabnzbd/api. Experimental deletion
+  of downloads from unused categories through FUSE and WebDAV. See what changed after
+  upgrading in the UI. Improved Migrations preserve existing AltMount symlinks and STRM
+  links, rewrite migrated links in place, and retire compatibility mode automatically. …
 developer: InfiniDysk
 website: https://www.infinidysk.com
 dependencies: []
