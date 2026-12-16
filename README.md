@@ -98,7 +98,7 @@ Dashboard login: `admin` plus app password (app credentials). Store tokens (e.g.
 
 ### AIOMetadata
 
-`anyumbrelstore-aiometadata` · version `4.3.1` · Media · port `30129` · [Upstream](https://github.com/cedya77/aiometadata)
+`anyumbrelstore-aiometadata` · version `4.3.2` · Media · port `30129` · [Upstream](https://github.com/cedya77/aiometadata)
 
 Poster and metadata service for Stremio and Nuvio: AIOMetadata delivers posters, logos, backgrounds, descriptions, ratings and episode lists from TMDB, TVDB, IMDb, Fanart.tv, TVmaze and more – with language-aware artwork selection (German posters with fallback) and optional ratings directly on the posters (RatingPosterDB). A catalog builder adds own rows (TMDB trending, genres, streaming providers, MDBList), and the collection builder can even export collections to Nuvio. In the Nuvio stack it complements Watchly as the poster/metadata layer next to the per-profile recommendation catalogs.
 

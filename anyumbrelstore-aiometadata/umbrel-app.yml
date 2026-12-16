@@ -26,7 +26,7 @@ environment:
 category: media
 name: AIOMetadata
 # renovate: datasource=docker depName=ghcr.io/cedya77/aiometadata versioning=semver
-version: "4.3.1"
+version: "4.3.2"
 tagline: Poster- und Metadaten-Addon für Stremio und Nuvio (Kataloge, Artwork, Ratings)
 description: >-
   AIOMetadata liefert Poster, Logos, Hintergründe, Beschreibungen, Bewertungen
@@ -58,7 +58,7 @@ description: >-
   Cache-Warming ist im Paket bewusst deaktiviert, Redis läuft mit kleinem
   Speicherlimit als reiner Cache. Nur im lokalen Netz bzw. hinter einem VPN
   betreiben.
-releaseNotes: "4.3.1 - v4.3.0: (2026-12-13) Features cache: make the TMDB, TVDB and TVmaze response caches configurable (df0fcf6) dashboard: add a Catch up section to the Jellyfin tab (2917a63) dashboard: add an X to History cards to take a viewing out (769b271) images: let the image cache reach self-hosted art providers through links the server signs (aace51c) jellyfin: date watchlisted films in Upcoming and the calendar by their home release (b9b1303) jellyfin: keep sending pauses, resumes and stops to notification links after a play is watched (703cdbd) jellyfin: let end credits count as watched, per person (e8c3 …"
+releaseNotes: "4.3.2 - (2026-12-15) Bug Fixes cache: leave expiring keys to Redis instead of a scheduled cleanup (0d133f8) dashboard: keep the settings menu below the header while scrolling (e326f21) jellyfin: ask IntroDB and PublicMetaDB for skip markers on anime played by Kitsu or MAL id (32720a5) Performance Improvements cache: decode cached values without a new Buffer per read (4e62405) compression: compress brotli responses with a 256 KB window (3a8f665) manifest: read the config from the config cache (fd496a7) responses: send JSON from pooled buffers instead of a new Buffer per response (0a9ae2c)"
 developer: cedya77
 website: https://github.com/cedya77/aiometadata
 dependencies: []
