@@ -30,7 +30,7 @@ environment:
 category: media
 name: XRDB
 # renovate: datasource=docker depName=ghcr.io/ibbylabs/xrdb extractVersion=^v?(?<version>.*)$ versioning=semver
-version: "3.157.0"
+version: "3.158.0"
 tagline: Artwork-Engine mit Rating-Badges fuer Stremio und Nuvio (fanart-faehige Alternative zu RPDB)
 description: >-
   XRDB rendert Poster, Backdrops, Thumbnails und Logos mit Rating-Badges
@@ -69,7 +69,7 @@ description: >-
   Clients nutzen die XRDB-URL-Patterns. Der Render-Cache ist vom Backup
   ausgenommen (regenerierbar), die SQLite-Profile-DB wird gesichert. Nur im
   lokalen Netz bzw. hinter einem VPN betreiben.
-releaseNotes: "v3.157.0 - (2026-12-12) Added warm: quiet hours for cache warming and the IMDb refresh (FR-248) (415d0cc) Fixed tmdb: a film has no episodes, so its thumbnail uses its own artwork (0e243d7) Documentation variables: quiet hours hold the startup warm only (167344f)"
+releaseNotes: "v3.158.0 - (2026-12-14) Added mediux: read artwork from MediUX's public API, films and series (124be89) Fixed mediux: ask for series artwork when TMDB says the title is a series (2767dab) web: start new configs with the age rating badge on (72968ec) web: stop always sending ageRating now the defaults agree (df95ec8) Documentation product-context: regenerate for MediUX (8b19486)"
 developer: IbbyLabs
 website: https://extendedratings.com
 dependencies: []
