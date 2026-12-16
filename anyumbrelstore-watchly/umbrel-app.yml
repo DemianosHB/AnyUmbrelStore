@@ -7,7 +7,7 @@ name: Watchly
 # Fork-Release: Version und Image werden manuell gebumpt (Renovate ist
 # fuer das Fork-Image deaktiviert); Rueckkehr zum Upstream-Image, sobald
 # die Fork-PRs (u. a. #225) gemergt sind.
-version: "1.18.1-Demianos2"
+version: "1.18.2-Demianos1"
 tagline: Personalisierte Empfehlungen aus deiner selbst gehosteten Nuvio-Historie
 description: >-
   Watchly baut aus deiner Watch-Historie personalisierte Empfehlungs-Reihen
@@ -51,6 +51,18 @@ description: >-
   eigenes Kontosystem geschützt. Nur im lokalen Netz bzw. hinter einem VPN
   betreiben.
 releaseNotes: >-
+  1.18.2-Demianos1 - Basis ist jetzt Upstream v1.18.2, damit sind die
+  Upstream-Fixes aus 1.18.1 und 1.18.2 enthalten: Sicherheits-Updates
+  der Dependencies, Release-Year-Slider bis 1900, Katalogreihen ohne
+  Titel, Token-Save schlaegt fehl, wenn Redis den Write nicht
+  bestaetigt. Der Redis-Write-Check kommt aus dem Upstream (#223, dort
+  aus dem Fork-Fix entstanden); die Fork-Variante ist darin
+  aufgegangen, app/services/token_store.py entspricht dem Upstream.
+  Ausserdem ist die doppelte Versionsquelle zusammengefuehrt: das
+  Package app/core/version/ hat app/core/version.py verdeckt, die App
+  meldete deshalb 1.18.1-Demianos2 trotz 1.18.2-Code. Fork-Features
+  unveraendert enthalten: Scrob als History-Quelle,
+  Digital-Release-Filter, LLM-Titel-Auswahl, Nuvio-Daily-Refetch.
   1.18.1-Demianos2 - Scrob-Fix: Watchly ruft die Scrob-API jetzt
   ueber den dokumentierten /api/proxy-Pfad des Scrob-Web-Frontends
   auf (der FastAPI-Backend-Port ist localhost-only). Vorher
