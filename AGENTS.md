@@ -49,14 +49,34 @@ Exit code 0 = pass (warnings allowed), 1 = errors. The `--official` clone enable
 - **icons**: in-repo icons are referenced via `raw.githubusercontent.com` URLs of this repository and must exist.
 - **security warnings** (`privileged`, `docker.sock`, host networking, `cap_add`, device mounts) are allowed only with a justification in the manifest description (e.g. the Gluetun VPN client). They do not fail CI, but they must be deliberate.
 
+## README layout (merge-conflict avoidance)
+
+Every app owns exactly one volatile line in `README.md`: the metadata line directly under its `### <App>` heading.
+
+```text
+### Watchly
+
+`anyumbrelstore-watchly` · version `1.18.1-Demianos2` · Media · port `30127` · [Upstream](https://github.com/TimilsinaBimal/Watchly)
+```
+
+Of that line only the `version` field is written by CI (`scripts/pr-changelog.py`); the other fields and the description below change only when the packaging changes. The layout exists because the former single version table listed all apps on adjacent rows: two update PRs that bumped neighbouring rows conflicted in `README.md` and had to be rebased by hand, while two bumps a few lines apart merged cleanly.
+
+Rules for `README.md`:
+
+- Do **not** collect the apps into a shared table, list or any other block where a version bump touches a line next to another app's. One metadata line per app, inside that app's own section.
+- Keep the field order and the ` · ` separator: the sync anchors on `` `<app-id>` `` at the start of the line and rewrites the backticked value after `version`. A line with an unexpected format is reported as `[NOTE ]` and left alone rather than guessed.
+- Between two apps' metadata lines at least one unchanged line must stay (in practice the 6+ lines of the description of the app above), so git treats the changes as separate hunks.
+- Adding an app: append a `###` section with its metadata line and description to the app sections - never insert a line into an existing app's block. Version at merge time is the manifest's `version:`.
+- Digest-pinned dev-channel apps (Gluetun) carry a `sha256:` version in the manifest; the README keeps the readable channel (`latest (Dev)`) there and the sync script skips those apps.
+
 ## CI behavior agents must know
 
 - **App Store Check** (`.github/workflows/app-store-check.yml`) runs on every PR, every push to `master`, weekly, and via `workflow_dispatch`.
-- On PRs, CI additionally runs the **changelog sync**: it compares the affected app's `docker-compose.yml` between base SHA and HEAD, fetches upstream release notes between old and new tag, and rewrites `releaseNotes` in `umbrel-app.yml` **and** the version table in `README.md`. After a passing check, CI commits these changes back to the PR branch. **Consequence:** when you bump a tag/digest, you normally do **not** need to hand-write `releaseNotes` or update the README version table – CI does it. Review the generated release notes and especially any breaking-change findings, but don't fight the automation.
+- On PRs, CI additionally runs the **changelog sync**: it compares the affected app's `docker-compose.yml` between base SHA and HEAD, fetches upstream release notes between old and new tag, and rewrites `releaseNotes` in `umbrel-app.yml` **and** the version field of the app's metadata line in `README.md` (layout: see above). After a passing check, CI commits these changes back to the PR branch. **Consequence:** when you bump a tag/digest, you normally do **not** need to hand-write `releaseNotes` or update the README version field – CI does it. Review the generated release notes and especially any breaking-change findings, but don't fight the automation.
 - The check detects breaking changes (keywords, `BREAKING CHANGE:`/`feat!:` markers, major jumps, removed env vars/host ports, upstream commits for dev-channel digest updates). Findings appear as PR-comment sections, `::warning::` annotations and the `breaking-change` label. If a breaking change is accepted deliberately, set the label `breaking-ok`. `FAIL_ON_BREAKING=true` (repo variable) makes the check fail on them.
 - The check scripts are always loaded from the **base branch** by the workflow, so changes to `scripts/*.py` in a PR are not what validates that same PR.
 - Branch Cleanup deletes branches of merged PRs automatically; Renovate branches with open PRs are left alone.
-- Pull requests must use the checklist in `.github/PULL_REQUEST_TEMPLATE.md` (check state, release notes, breaking changes, security warnings, README).
+- Pull requests must use the checklist in `.github/PULL_REQUEST_TEMPLATE.md` (check state, release notes, breaking changes, security warnings, README metadata line).
 - GitHub Actions are pinned to commit SHAs (`@<sha> # vX.Y.Z`); Renovate bundles their updates in one "GitHub Actions updates" PR. Keep new workflow steps SHA-pinned too.
 
 ## Renovate rules (do not work against them)
@@ -84,7 +104,7 @@ Bump the `-pkgN` suffix on the manifest version (see `anyumbrelstore-gluetun/umb
 1. Create `anyumbrelstore-<name>/` with `umbrel-app.yml`, `docker-compose.yml`, and ideally an in-repo `icon.svg`.
 2. Pick the next free host port in the 30122+ range (currently `30132`); check against the official store clone.
 3. Add a Renovate annotation above `version:` so the app stays updated.
-4. Add the app to the version table and add a description section in `README.md` (CI syncs the table on tag bumps, but the initial row/description is manual).
+4. Add a `###` section with the metadata line (`<id>` · version · category · port · upstream link) and a description in `README.md` – appended to the app sections, see [README layout](#readme-layout-merge-conflict-avoidance); CI keeps the version field in sync afterwards.
 5. Run the local checks with `--official`, then open a PR.
 
 ## General rules
