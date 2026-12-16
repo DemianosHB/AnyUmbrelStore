@@ -52,7 +52,7 @@ The official Paperless app is neither forked nor modified – `media` is only mo
 
 ### AIOStreams
 
-`anyumbrelstore-aiostreams` · version `2.39.1` · Media · port `30124` · [Upstream](https://github.com/Viren070/AIOStreams)
+`anyumbrelstore-aiostreams` · version `2.39.2` · Media · port `30124` · [Upstream](https://github.com/Viren070/AIOStreams)
 
 Stremio **super-addon**: bundles several Stremio addons and debrid/usenet services (e.g. Torrentio, Comet, MediaFusion) into a single, highly customizable addon. Results from all sources are filtered, sorted, deduplicated and merged into a clean stream list – including an addon marketplace (80+ addons), a native usenet streaming engine and a Jellyfin-compatible UI for direct viewing without Stremio.
 
