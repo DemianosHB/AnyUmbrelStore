@@ -38,7 +38,7 @@ const REPORTS = {
       'Port-Konflikte im eigenen Store und gegen den offiziellen Store, app_proxy-Wiring, ' +
       'Icon-Existenz und Security-Gates. Bei Tag- oder Digest-Bumps ermittelt der Check ' +
       'zusätzlich die Upstream-Änderungen zwischen altem und neuem Tag und gleicht ' +
-      'releaseNotes (Changelog) der umbrel-app.yml sowie die Versions-Tabelle im README ab.',
+      'releaseNotes (Changelog) der umbrel-app.yml sowie das Version-Feld der Metadaten-Zeile im README ab.',
   },
   'upstream-watch': {
     marker: '<!-- upstream-watch-report -->',

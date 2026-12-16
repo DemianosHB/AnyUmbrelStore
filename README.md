@@ -18,22 +18,11 @@ A [community app store](https://github.com/getumbrel/umbrel-community-app-store)
 
 ## Available apps
 
-| App | ID | Version | Category | Port |
-|---|---|---|---|---|
-| [Gluetun VPN](https://github.com/passteque/gluetun) | `anyumbrelstore-gluetun` | latest (Dev) | Networking | 30126 |
-| [Profilarr](https://github.com/Dictionarry-Hub/profilarr) | `anyumbrelstore-profilearr` | 2.3.1+pkg2 | Media | 30133 |
-| [Paperless Backup](https://github.com/DemianosHB/AnyUmbrelStore/tree/master/anyumbrelstore-paperless-backup) | `anyumbrelstore-paperless-backup` | 2.4.1.2 | Files | 39120 |
-| [AIOStreams](https://github.com/Viren070/AIOStreams) | `anyumbrelstore-aiostreams` | 2.39.1 | Media | 30124 |
-| [Nuvio Backend](https://github.com/NuvioMedia/self-host) | `anyumbrelstore-nuvio-backend` | 0.1.7 | Media | 30122 |
-| [InfiniDysk](https://github.com/infinidysk/infinidysk) | `anyumbrelstore-infinidysk` | 2.2.0 | Media | 30125 |
-| [Watchly](https://github.com/TimilsinaBimal/Watchly) | `anyumbrelstore-watchly` | 1.18.0+pkg2 | Media | 30127 |
-| [StremThru](https://github.com/MunifTanjim/stremthru) | `anyumbrelstore-stremthru` | 0.106.0 | Media | 30128 |
-| [AIOMetadata](https://github.com/cedya77/aiometadata) | `anyumbrelstore-aiometadata` | 4.3.1 | Media | 30129 |
-| [OpenPosterDB](https://github.com/PNRxA/openposterdb) | `anyumbrelstore-openposterdb` | 1.4.1 | Media | 30130 |
-| [XRDB](https://github.com/IbbyLabs/XRDB) | `anyumbrelstore-xrdb` | 3.157.0 | Media | 30131 |
-| [NeoDysk](https://github.com/DemianosHB/neodysk) | `anyumbrelstore-neodysk` | 2.8.0 | Media | 30132 |
+Each app has its own section below. The metadata line under its heading lists the app ID, the version from the app manifest, the category, the web-UI host port and the upstream project; CI keeps the version field in sync with `umbrel-app.yml` on every update PR.
 
 ### Gluetun VPN
+
+`anyumbrelstore-gluetun` · version `latest (Dev)` · Networking · port `30126` · [Upstream](https://github.com/passteque/gluetun)
 
 Lightweight VPN client container (WireGuard & OpenVPN, many providers). The web UI (umbrel.local:30126) shows connection status, public IP and server info and allows start/stop from the browser (API key: see app credentials). For other apps that should route through the tunnel, it additionally exposes:
 
@@ -47,9 +36,13 @@ Gluetun follows the **dev channel** (`latest`, digest-pinned) because the built-
 
 ### Profilarr
 
+`anyumbrelstore-profilearr` · version `2.3.1+pkg2` · Media · port `30133` · [Upstream](https://github.com/Dictionarry-Hub/profilarr)
+
 Create, test and sync quality profiles and custom formats for Radarr and Sonarr – including an integrated parser for testing profiles. Since packaging version 2.3.1+pkg1, the parser service is likewise addressed via its unique container name (see the Watchly section for the background). Since packaging version 2.3.1+pkg2, the web UI runs on port 30133 instead of 6868, because port 6868 is now used by the official Romarr app.
 
 ### Paperless Backup
+
+`anyumbrelstore-paperless-backup` · version `2.4.1.2` · Files · port `39120` · [Upstream](https://github.com/DemianosHB/AnyUmbrelStore/tree/master/anyumbrelstore-paperless-backup)
 
 Offsite backup for the official Paperless-ngx app – **one app, two containers**:
 
@@ -59,11 +52,15 @@ The official Paperless app is neither forked nor modified – `media` is only mo
 
 ### AIOStreams
 
+`anyumbrelstore-aiostreams` · version `2.39.1` · Media · port `30124` · [Upstream](https://github.com/Viren070/AIOStreams)
+
 Stremio **super-addon**: bundles several Stremio addons and debrid/usenet services (e.g. Torrentio, Comet, MediaFusion) into a single, highly customizable addon. Results from all sources are filtered, sorted, deduplicated and merged into a clean stream list – including an addon marketplace (80+ addons), a native usenet streaming engine and a Jellyfin-compatible UI for direct viewing without Stremio.
 
 Getting started: open the web UI, log into the dashboard (user `admin`, password: see app credentials), set up addons and debrid services and add the generated addon to Stremio via the install button. Debrid and usenet services are configured as **Services** (Config → Services); since v2.37 the standalone TorBox addons are removed – the TorBox API key (torbox.app → Settings) belongs under Config → Services → TorBox. `BASE_URL` defaults to the Umbrel launch URL; for clients without mDNS (e.g. some Android TV apps), switch to the IP URL in the app settings. The addon is deliberately reachable in the local network without Umbrel login (Stremio and Jellyfin clients send no Umbrel cookies and reach the addon via dynamic config-ID paths); the dashboard itself is protected by the operator login. Run only in the local network. Renovate updates the manifest version and image together.
 
 ### Nuvio Backend
+
+`anyumbrelstore-nuvio-backend` · version `0.1.7` · Media · port `30122` · [Upstream](https://github.com/NuvioMedia/self-host)
 
 Self-hosted Nuvio backend for your own Nuvio clients – the API stack from [NuvioMedia/self-host](https://github.com/NuvioMedia/self-host) (PostgreSQL, GoTrue auth, PostgREST, storage, edge functions, Kong gateway) including the account dashboard. After installation, first create an account in the account dashboard (port **30122**); Nuvio clients connect to the backend URL (port **30123**).
 
@@ -71,11 +68,21 @@ Upstream is cloned into the app data at a pinned commit revision (`nuvio-fetch` 
 
 ### InfiniDysk
 
+`anyumbrelstore-infinidysk` · version `2.2.0` · Media · port `30125` · [Upstream](https://github.com/infinidysk/infinidysk)
+
 Usenet streaming via a virtual WebDAV drive: InfiniDysk v2 (Rust rewrite of the NzbDAV SuperFork) unpacks NZB files on the fly and serves them as files over WebDAV – including a SABnzbd-compatible API, without downloads having to complete fully. After first start (create an admin account in the web UI), configure Newznab indexers and NNTP servers.
 
 Connect to AIOStreams in one of two ways: as an **NzbDAV service** (playback only – AIOStreams proxies the streams but needs its own Newznab addons for search) or as a **custom addon** via the addon adapters of InfiniDysk's search profiles (manifest URL `/adapters/addon/<token>/manifest.json`, change the host part in AIOStreams to `anyumbrelstore-infinidysk_server_1:3000`) – then InfiniDysk provides the Newznab search itself and AIOStreams only handles playback; do not combine both. Indexer requests (Newznab search, NZB grabs) can be routed through an HTTP(S) or SOCKS5 proxy via Settings → Indexers (global or per indexer, e.g. through the Gluetun container). The app is reachable in the local network without Umbrel login (WebDAV and SABnzbd clients send no Umbrel cookies) but is protected by its own login. The app tracks the official upstream **v2 line** (`ghcr.io/infinidysk/infinidysk-next`, Releases: https://github.com/infinidysk/infinidysk/releases); Renovate bumps image tag and manifest version automatically. Note: v2 is a from-scratch Rust rewrite with a new database, upgrading from 1.x is not automatic (copy config, dry-run report, import - see upstream release notes). The former 1.x fork features (global SOCKS5 proxy, preferred audio languages, stall negative marking) are not part of upstream v2.
 
+### NeoDysk
+
+`anyumbrelstore-neodysk` · version `2.8.0` · Media · port `30132` · [Upstream](https://github.com/DemianosHB/neodysk)
+
+Rust-V2-Fork (vormals InfiniDysk V2) als Parallel-App zur InfiniDysk-V1-App: Usenet-Streaming ueber WebDAV mit SABnzbd-kompatibler API, Indexer-Search inkl. Prowlarr-Sync, Suchprofilen und Stremio-Addon-Routen. Eigene App-ID, eigener Port (30132) und eigenes Datenverzeichnis - beide Apps laufen unabhaengig nebeneinander. Stable seit v2.0.0; kann beim Erststart optional eine Kopie einer 1.x-Installation aus /config importieren. Anbindung an AIOStreams als NzbDAV-Service ueber http://anyumbrelstore-neodysk_server_1:3000.
+
 ### Watchly
+
+`anyumbrelstore-watchly` · version `1.18.1-Demianos2` · Media · port `30127` · [Upstream](https://github.com/TimilsinaBimal/Watchly)
 
 Personalized recommendations from your Nuvio history: Watchly reads the watch history directly from the self-hosted Nuvio backend and builds recommendation rows ("Top Picks for You", "Because you watched …", genre and keyword catalogs) that appear as a catalog addon on the Nuvio home screen – without detours via Trakt, Simkl or the Nuvio cloud.
 
@@ -83,11 +90,15 @@ Since version 1.18.0 the app uses the official upstream image: self-hosted Nuvio
 
 ### StremThru
 
+`anyumbrelstore-stremthru` · version `0.106.0` · Media · port `30128` · [Upstream](https://github.com/MunifTanjim/stremthru)
+
 Self-hosted companion for Stremio and Nuvio: StremThru sits in front of debrid services (incl. TorBox) and provides its own Stremio addons – including **Torz** (torrent and debrid search; uncached hits trigger a download at the store and become playable after a short wait), **Store** (catalog of your own debrid account), **Wrap** and **Sidekick** – plus a stream proxy with byte-serving. In the Nuvio stack it closes the gap that Nuvio cannot play uncached Torrentio/Comet hits because Nuvio has no torrent engine: StremThru takes over the download trigger at TorBox.
 
 Dashboard login: `admin` plus app password (app credentials). Store tokens (e.g. the TorBox API key) are stored in the dashboard vault and persisted (vault secret from `APP_SEED`). Connect to AIOStreams via the marketplace addon "StremThru Torz" (StremThru URL `http://umbrel.internal:30128`, credentials `admin` + app password). The TorBox API runs without tunnel directly from the home IP (`STREMTHRU_STORE_TUNNEL=*:false`); optionally routable to the Gluetun container via `STREMTHRU_HTTP_PROXY`.
 
 ### AIOMetadata
+
+`anyumbrelstore-aiometadata` · version `4.3.1` · Media · port `30129` · [Upstream](https://github.com/cedya77/aiometadata)
 
 Poster and metadata service for Stremio and Nuvio: AIOMetadata delivers posters, logos, backgrounds, descriptions, ratings and episode lists from TMDB, TVDB, IMDb, Fanart.tv, TVmaze and more – with language-aware artwork selection (German posters with fallback) and optional ratings directly on the posters (RatingPosterDB). A catalog builder adds own rows (TMDB trending, genres, streaming providers, MDBList), and the collection builder can even export collections to Nuvio. In the Nuvio stack it complements Watchly as the poster/metadata layer next to the per-profile recommendation catalogs.
 
@@ -96,6 +107,8 @@ The configuration UI is protected by the Umbrel login; only the addon paths Nuvi
 
 ### OpenPosterDB
 
+`anyumbrelstore-openposterdb` · version `1.4.1` · Media · port `30130` · [Upstream](https://github.com/PNRxA/openposterdb)
+
 Self-hosted Rating-Poster-Service als Drop-in-Alternative zu RatingPosterDB: OpenPosterDB generiert Poster, Logos, Backdrops und Episode-Stills mit Rating-Badges direkt auf dem Artwork - Bewertungen aus IMDb, Rotten Tomatoes (Critics und Audience), Metacritic, Trakt, Letterboxd, MyAnimeList, Roger Ebert und dem MDBList-Score, Artwork von TMDB (optional Fanart.tv, Sprachwahl inklusive). Im Nuvio-Stack ersetzt OPDB RPDB als Poster-Rating-Layer: AIOMetadata übernimmt die OPDB-URL-Templates (Artwork-/URL-Pattern), Watchly den Custom-Template für Poster-Ratings.
 
 Erste Schritte: TMDB- und MDBList-Key in den App-Einstellungen hinterlegen (beide kostenlos), dann die Weboberfläche (umbrel.internal:30130) mit admin plus App-Passwort öffnen, einen API-Key anlegen und die Poster-Einstellungen setzen (Ratings, Badge-Stil, Sprache de). Danach in AIOMetadata/Watchly die URL-Templates eintragen - Basis-URL http://umbrel.internal:30130, Pfade siehe Upstream-Doku "Connecting a Media Server".
@@ -103,6 +116,8 @@ Erste Schritte: TMDB- und MDBList-Key in den App-Einstellungen hinterlegen (beid
 Die App läuft ohne Umbrel-Login-Gate, weil die Bild-Pfade mit dem zufälligen API-Key als erstem Pfad-Segment beginnen und die Umbrel-Whitelist nur Prefix-Regeln kennt - geschützt wird durch die eigene Auth (Admin-Login mit JWT/Argon2, Poster-Endpoints nur mit gültigem API-Key, dasselbe Schutzmodell wie RPDB). Der Bild-Cache ist vom Backup ausgenommen (regenerierbar), die SQLite-Datenbank (API-Keys, Einstellungen) wird gesichert. Renovate updates the manifest version and image tag together.
 
 ### XRDB
+
+`anyumbrelstore-xrdb` · version `3.157.0` · Media · port `30131` · [Upstream](https://github.com/IbbyLabs/XRDB)
 
 Self-hosted Artwork-Engine als Drop-in-Alternative zu RatingPosterDB: XRDB generiert Poster, Backdrops, Thumbnails und Logos mit Rating-Badges direkt auf dem Artwork - Bewertungen aus 13 Quellen (IMDb, TMDB, Rotten Tomatoes, Metacritic, Letterboxd, Trakt, SIMKL, MyAnimeList, AniList, Kitsu u. a.). Gegenüber RPDB/OPDB sind die Artwork-Quellen frei wählbar und in ihrer Reihenfolge konfigurierbar, z. B. Fanart.tv als Primärquelle mit TMDB als Fallback. Profile mit eigenem Alias, Stremio-Addon und eine RPDB-Kompatibilitätsroute sind eingebaut.
 
@@ -136,6 +151,3 @@ The store definition is in [`umbrel-app-store.yml`](umbrel-app-store.yml).
 ## Disclaimer
 
 Community app stores are not reviewed by umbrelOS. As always, check apps before installing – responsibility lies with the user. This store is not affiliated with Umbrel or the respective upstream projects.
-### NeoDysk
-
-Rust-V2-Fork (vormals InfiniDysk V2) als Parallel-App zur InfiniDysk-V1-App: Usenet-Streaming ueber WebDAV mit SABnzbd-kompatibler API, Indexer-Search inkl. Prowlarr-Sync, Suchprofilen und Stremio-Addon-Routen. Eigene App-ID, eigener Port (30132) und eigenes Datenverzeichnis - beide Apps laufen unabhaengig nebeneinander. Stable seit v2.0.0; kann beim Erststart optional eine Kopie einer 1.x-Installation aus /config importieren. Anbindung an AIOStreams als NzbDAV-Service ueber http://anyumbrelstore-neodysk_server_1:3000.

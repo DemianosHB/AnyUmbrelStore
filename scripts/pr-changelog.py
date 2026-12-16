@@ -13,14 +13,15 @@ the new tag. This script closes that gap for every app changed in the PR:
 * replaces ``releaseNotes`` in the app's umbrel-app.yml with the
   notes of the new version (only the latest entry is kept, older entries
   are dropped so the manifest does not grow with every update)
-* syncs the app's version cell in the README table with the manifest
-  version
+* syncs the version field of the app's own README metadata line with the
+  manifest version (one line per app, in the app's own section - see
+  "README layout" in AGENTS.md)
 
 It only modifies the working tree - committing to the PR branch is done
 by the workflow's commit step after the package checks passed (the sync
 step runs *before* the checks, so the checks validate the updated files).
 The script is idempotent: entries already present in releaseNotes are
-not added twice, and an already-synced README cell is left alone.
+not added twice, and an already-synced README version field is left alone.
 
 Output on stdout uses the tagged-line format understood by
 scripts/pr-report.js:
@@ -78,6 +79,12 @@ def scan_breaking(text):
 # as one paragraph): only the new entry's own length is capped. Older entries
 # are dropped entirely, see prepend_release_notes.
 MAX_ENTRY_CHARS = 600
+
+# README metadata line of an app (one line per app, in its own section):
+#   `<id>` · version `<v>` · <category> · port `<p>` · [Upstream](<url>)
+# Only the version field is volatile - the CI sync rewrites nothing else.
+README_FIELD_SEP = "·"
+README_VERSION_FIELD_RE = re.compile(r"(version\s+`)([^`]*)`")
 
 SERVICE_RE = re.compile(r"^  ([A-Za-z0-9][A-Za-z0-9_-]*):(?:\s|$)")
 IMAGE_LINE_RE = re.compile(r"^\s+image:\s*(\S+)\s*$")
@@ -370,6 +377,47 @@ def prepend_release_notes(lines, entry_text, marker):
     return new_lines
 
 
+# ------------------------------------------------------------- README edits
+
+def sync_readme_version(root, app_id, version, stats):
+    """Set the version field of the app's README metadata line.
+
+    Each app has its own metadata line in its own section (README layout in
+    AGENTS.md): ``<id>`` · version ``<v>`` · category · port ``<p>`` · upstream
+    link. Only that one line is rewritten, so concurrent update PRs of other
+    apps touch different, non-adjacent lines and cannot conflict. Idempotent:
+    an already-synced version field is left alone.
+    """
+    readme_path = os.path.join(root, "README.md")
+    try:
+        readme = read_lines(readme_path)
+    except OSError:
+        return
+    anchor = f"`{app_id}`"
+    for i, line in enumerate(readme):
+        if not line.startswith(anchor):
+            continue
+        if README_FIELD_SEP not in line:
+            print(f"[NOTE ] README.md: Metadaten-Zeile für {app_id} hat ein "
+                  f"unerwartetes Format – Version nicht synchronisiert "
+                  f"(erwartet: {anchor} · version `…` · …).")
+            return
+        m = README_VERSION_FIELD_RE.search(line)
+        if not m:
+            print(f"[NOTE ] README.md: Metadaten-Zeile für {app_id} hat kein "
+                  f"version-Feld – nicht synchronisiert.")
+            return
+        if m.group(2) == str(version):
+            return
+        readme[i] = line[:m.start(2)] + str(version) + line[m.end(2):]
+        write_lines(readme_path, readme)
+        stats["files"] += 1
+        print(f"[UPDATE] README.md: Version {app_id} → {version}")
+        return
+    print(f"[NOTE ] README.md: keine Metadaten-Zeile für {app_id} gefunden – "
+          f"Version nicht synchronisiert.")
+
+
 # -------------------------------------------------------- upstream changelog
 
 def repo_from_url(url):
@@ -646,29 +694,9 @@ def process_app(root, app_id, base_sha, token, stats):
         preview = entry_text[:120] + ("…" if len(entry_text) > 120 else "")
         print(f"[UPDATE] {app_id}/umbrel-app.yml: releaseNotes ergänzt – {preview}")
 
-    # ---- sync README version cell with the manifest version
-    readme_path = os.path.join(root, "README.md")
+    # ---- sync the app's README version field with the manifest version
     if current_version and not str(current_version).startswith("sha256:"):
-        try:
-            readme = read_lines(readme_path)
-        except OSError:
-            readme = None
-        if readme is not None:
-            row_re = re.compile(rf"\|\s*`{re.escape(app_id)}`\s*\|")
-            changed = False
-            for i, line in enumerate(readme):
-                if not row_re.search(line) or not line.lstrip().startswith("|"):
-                    continue
-                cells = line.split("|")
-                if len(cells) >= 4 and cells[3].strip() != str(current_version):
-                    cells[3] = f" {current_version} "
-                    readme[i] = "|".join(cells)
-                    changed = True
-                break
-            if changed:
-                write_lines(readme_path, readme)
-                stats["files"] += 1
-                print(f"[UPDATE] README.md: Version {app_id} → {current_version}")
+        sync_readme_version(root, app_id, current_version, stats)
 
 
 def main() -> int:

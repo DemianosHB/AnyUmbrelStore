@@ -112,7 +112,10 @@ jobs:
       # Upstream-Release-Notes zwischen altem und neuem Tag ab (Compare-API
       # als Fallback) und schreibt daraus einen Changelog-Eintrag in die
       # releaseNotes der umbrel-app.yml sowie die neue Manifest-Version in
-      # die Versions-Tabelle des READMEs. Es wird nur der Workspace geändert;
+      # die Metadaten-Zeile der betroffenen App im README (eine Zeile pro
+      # App in ihrer eigenen Sektion - so kollidieren parallele Update-PRs
+      # nicht, siehe AGENTS.md "README layout"). Es wird nur der Workspace
+      # geändert;
       # gepusht wird erst nach bestandenem Package-Check (Commit-Step), damit
       # die Checks in demselben Lauf die aktualisierten Dateien validieren.
       # pipefail: Bricht der Sync ab, fällt der Step jetzt hörbar auf -
