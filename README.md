@@ -82,7 +82,7 @@ Rust-V2-Fork (vormals InfiniDysk V2) als Parallel-App zur InfiniDysk-V1-App: Use
 
 ### Watchly
 
-`anyumbrelstore-watchly` · version `1.18.1-Demianos2` · Media · port `30127` · [Upstream](https://github.com/TimilsinaBimal/Watchly)
+`anyumbrelstore-watchly` · version `1.18.2-Demianos1` · Media · port `30127` · [Upstream](https://github.com/TimilsinaBimal/Watchly)
 
 Personalized recommendations from your Nuvio history: Watchly reads the watch history directly from the self-hosted Nuvio backend and builds recommendation rows ("Top Picks for You", "Because you watched …", genre and keyword catalogs) that appear as a catalog addon on the Nuvio home screen – without detours via Trakt, Simkl or the Nuvio cloud.
 
