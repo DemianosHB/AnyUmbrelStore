@@ -68,7 +68,7 @@ Upstream is cloned into the app data at a pinned commit revision (`nuvio-fetch` 
 
 ### InfiniDysk
 
-`anyumbrelstore-infinidysk` · version `2.2.0` · Media · port `30125` · [Upstream](https://github.com/infinidysk/infinidysk)
+`anyumbrelstore-infinidysk` · version `2.3.0` · Media · port `30125` · [Upstream](https://github.com/infinidysk/infinidysk)
 
 Usenet streaming via a virtual WebDAV drive: InfiniDysk v2 (Rust rewrite of the NzbDAV SuperFork) unpacks NZB files on the fly and serves them as files over WebDAV – including a SABnzbd-compatible API, without downloads having to complete fully. After first start (create an admin account in the web UI), configure Newznab indexers and NNTP servers.
 

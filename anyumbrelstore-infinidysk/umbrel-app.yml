@@ -33,13 +33,13 @@ description: >-
 
   Umstieg von 1.x: v2 verwendet ein eigenes Image (infinidysk-next) und eine neue Datenbank. Config sichern, Dry-Run-Report laut Upstream-Anleitung pruefen, dann Import - kein automatisches In-Place-Upgrade.
 releaseNotes: >-
-  v2.2.0 - New Import AES-encrypted, nested, and PostgreSQL AltMount installations. Import
-  AltMount libraries, history, and settings into a fresh configuration. Preview migration
-  contents with import-report. View memory breakdowns in Prometheus metrics and support
-  packs. SABnzbd-compatible API is also available at /sabnzbd/api. Experimental deletion
-  of downloads from unused categories through FUSE and WebDAV. See what changed after
-  upgrading in the UI. Improved Migrations preserve existing AltMount symlinks and STRM
-  links, rewrite migrated links in place, and retire compatibility mode automatically. …
+  v2.3.0 - New Migrate Decypharr Usenet libraries, symlinks, and signed STRM links, with
+  migration readiness reports and playback/seeking verification. Admins can delete the
+  saved SQLite copy after switching to PostgreSQL. Restored server_stats and warnings
+  modes in the SABnzbd API. Pin files in the disk cache during local playback. Improved
+  Faster article checks across large provider pools. Fewer playback stalls when downloads
+  go silent, with better peer selection and provider fallback. PAR2 repairs use less
+  memory and disk space, work without FUSE, and retain rollback support. …
 developer: InfiniDysk
 website: https://www.infinidysk.com
 dependencies: []
