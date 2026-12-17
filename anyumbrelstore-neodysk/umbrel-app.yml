@@ -39,13 +39,12 @@ description: >-
   eigenes Login geschützt. Nur im lokalen Netz bzw. hinter einem VPN
   betreiben.
 releaseNotes: >-
-  v2.8.0 - Highlights in 2.8.0 The Recommendations page now checks whether your setup is
-  complete (provider, indexer, cache, addon URL, profile), flags insecure settings and
-  nearly used-up quotas, names what each button does, shows what a change will do, and
-  lets you undo, ignore or snooze it. New warnings can be sent to a webhook. (#702)
-  Releases that cannot be streamed, such as full disc images, can now be handed to a
-  second SABnzbd that downloads them, so your Arr apps still get the files. Set it up
-  under Settings → SABnzbd fallback. …
+  v2.9.0 - Highlights in 2.9.0 Fixed rare "database is locked" errors after an operation
+  that found nothing to change. (#752) SABnzbd apps now show today, this week and this
+  month in your local time, an all-time download total that survives restarts, and daily
+  article counts, as they do with SABnzbd itself. (#753) New Feeds page: add an indexer's
+  RSS or Atom feed to a category, filter it with include and exclude patterns, and queue
+  new releases from the list with one click. Nothing is downloaded automatically. …
 developer: DemianosHB
 website: https://github.com/DemianosHB/neodysk
 dependencies: []
