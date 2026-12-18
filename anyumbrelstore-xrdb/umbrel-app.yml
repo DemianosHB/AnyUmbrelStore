@@ -30,7 +30,7 @@ environment:
 category: media
 name: XRDB
 # renovate: datasource=docker depName=ghcr.io/ibbylabs/xrdb extractVersion=^v?(?<version>.*)$ versioning=semver
-version: "4.0.0"
+version: "4.0.1"
 tagline: Artwork-Engine mit Rating-Badges fuer Stremio und Nuvio (fanart-faehige Alternative zu RPDB)
 description: >-
   XRDB rendert Poster, Backdrops, Thumbnails und Logos mit Rating-Badges
@@ -69,7 +69,7 @@ description: >-
   Clients nutzen die XRDB-URL-Patterns. Der Render-Cache ist vom Backup
   ausgenommen (regenerierbar), die SQLite-Profile-DB wird gesichert. Nur im
   lokalen Netz bzw. hinter einem VPN betreiben.
-releaseNotes: "v4.0.0 - (2026-12-17) XRDB v4 brings a new configurator on the IbbyLabs design. Every v3 option is still there, and existing configs and install links keep working. Added web: a new configurator, split into sections starting with Start, Artwork, Badges and Install (779d68a, 4e3eb9a) web: every page moves onto the IbbyLabs kit (8cca8b3) web: the whole interface is translated into all 32 languages (7902a74) artwork: choose the exact artwork for a title from TMDB, Fanart.tv and MediUX (a0d92f3) artwork: the automatic pick weighs how many votes an image has, not only its average score (d161991) logos: pref …"
+releaseNotes: "v4.0.1 - (2026-12-17) Fixed v4: fit the preview title row at 320px (7c202cc) Documentation v4: count the two v4-only artwork controls in the mapping summary (cef0bff) v4: tidy the mapping summary sentence (2fe7a4b)"
 developer: IbbyLabs
 website: https://extendedratings.com
 dependencies: []
