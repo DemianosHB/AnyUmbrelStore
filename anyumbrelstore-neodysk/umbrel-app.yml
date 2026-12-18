@@ -39,12 +39,14 @@ description: >-
   eigenes Login geschützt. Nur im lokalen Netz bzw. hinter einem VPN
   betreiben.
 releaseNotes: >-
-  v2.9.0 - Highlights in 2.9.0 Fixed rare "database is locked" errors after an operation
-  that found nothing to change. (#752) SABnzbd apps now show today, this week and this
-  month in your local time, an all-time download total that survives restarts, and daily
-  article counts, as they do with SABnzbd itself. (#753) New Feeds page: add an indexer's
-  RSS or Atom feed to a category, filter it with include and exclude patterns, and queue
-  new releases from the list with one click. Nothing is downloaded automatically. …
+  v2.10.0 - Highlights in 2.10.0 The settings reference now describes which compressed
+  archive formats can stream without downloading, and where to read more about it. (#895)
+  PAR2 repairs free up space again while an old database copy from a switch to PostgreSQL
+  or a restore is still kept. (#894) Health no longer replaces or deletes a file that is
+  being played, even when the player closes it briefly between two parts. (#899)
+  Converting your library between symlinks and STRM files (or from altmount) never
+  replaces a file it did not create, and an interrupted conversion can be undone or
+  resumed safely. …
 developer: DemianosHB
 website: https://github.com/DemianosHB/neodysk
 dependencies: []
