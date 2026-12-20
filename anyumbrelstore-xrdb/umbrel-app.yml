@@ -69,7 +69,7 @@ description: >-
   Clients nutzen die XRDB-URL-Patterns. Der Render-Cache ist vom Backup
   ausgenommen (regenerierbar), die SQLite-Profile-DB wird gesichert. Nur im
   lokalen Netz bzw. hinter einem VPN betreiben.
-releaseNotes: "v4.0.1 - (2026-12-17) Fixed v4: fit the preview title row at 320px (7c202cc) Documentation v4: count the two v4-only artwork controls in the mapping summary (cef0bff) v4: tidy the mapping summary sentence (2fe7a4b)"
+releaseNotes: "v4.2.0 - v4.1.0: (2026-12-19) Added configurator: filter the artwork picker by language (FR-251) (50ba0cf) install: set AIOMetadata landscape artwork to XRDB backdrops (014ed2c) posters: watched progress for series and from MDBList (FR-222) (014ed2c) Fixed configurator: caption textless artwork as No text (FR-251) (896212d) Documentation readme: retake the sample and configurator images from v4 (9bd7c97) readme: show a picked artwork and watch progress in the samples (0199e5d) v4.2.0: (2026-12-19) Added web: See It in Action tour in the Start section and README (#580) (9e9a102) Fixed configurator: stop …"
 developer: IbbyLabs
 website: https://extendedratings.com
 dependencies: []
