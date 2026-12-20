@@ -17,7 +17,7 @@ services:
       PROXY_AUTH_WHITELIST: "/poster/*,/backdrop/*,/thumbnail/*,/logo/*,/stremio/*,/healthz,/readyz"
 
   server:
-    image: ghcr.io/ibbylabs/xrdb:v4.0.1@sha256:14401495027f168481fa8aeb9645083a65503f211b4cd5177dc32dfef509874e
+    image: ghcr.io/ibbylabs/xrdb:v4.2.0@sha256:e58093198a39928ebcb5a485afbd3a3f06ac28624fc8e3411a158083c123f4d4
     restart: on-failure
     # Upstream-Image laeuft als appuser (Alpine-Build, erste freie UID =
     # 1000) - passt zu den von Umbrel als 1000:1000 angelegten App-Daten;
