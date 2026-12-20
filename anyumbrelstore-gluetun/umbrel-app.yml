@@ -46,7 +46,7 @@ repo: https://github.com/passteque/gluetun
 support: https://github.com/passteque/gluetun/issues
 releaseNotes: >-
   Automatische(s) Digest-Update(s) (Renovate): ghcr.io/qdm12/gluetun:latest
-  sha256:63bcecbd48be → sha256:5b0942d03d39.
+  sha256:5b0942d03d39 → sha256:d69507d3b378.
 # Wechsel von 8010 auf 30126: Port 8010 kollidiert mit dem Ryot-Paket
 # aus mathieuletyrant/umbrel-community-app-store (mathieu-ryot).
 port: 30126
