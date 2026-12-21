@@ -76,7 +76,7 @@ Connect to AIOStreams in one of two ways: as an **NzbDAV service** (playback onl
 
 ### NeoDysk
 
-`anyumbrelstore-neodysk` · version `2.10.0` · Media · port `30132` · [Upstream](https://github.com/DemianosHB/neodysk)
+`anyumbrelstore-neodysk` · version `3.0.0` · Media · port `30132` · [Upstream](https://github.com/DemianosHB/neodysk)
 
 Rust-V2-Fork (vormals InfiniDysk V2) als Parallel-App zur InfiniDysk-V1-App: Usenet-Streaming ueber WebDAV mit SABnzbd-kompatibler API, Indexer-Search inkl. Prowlarr-Sync, Suchprofilen und Stremio-Addon-Routen. Eigene App-ID, eigener Port (30132) und eigenes Datenverzeichnis - beide Apps laufen unabhaengig nebeneinander. Stable seit v2.0.0; kann beim Erststart optional eine Kopie einer 1.x-Installation aus /config importieren. Anbindung an AIOStreams als NzbDAV-Service ueber http://anyumbrelstore-neodysk_server_1:3000.
 
