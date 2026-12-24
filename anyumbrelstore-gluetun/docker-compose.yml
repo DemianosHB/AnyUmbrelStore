@@ -7,7 +7,7 @@ services:
   app:
     # Dev-Kanal (master): SOCKS5 existiert hier, aber noch in keinem
     # Stable-Release. Digest-gepinnt, Renovate aktualisiert den Digest.
-    image: ghcr.io/qdm12/gluetun:latest@sha256:7dd4fecca80b6ca65b31503e1292126be23511a3044f3e712c1c007d58e891d9
+    image: ghcr.io/qdm12/gluetun:latest@sha256:d050761dc637462336d2eaf1e3e1b3edbe14f6c7c027236e9fa6d4d68d882591
     cap_add:
       - NET_ADMIN
     devices:
