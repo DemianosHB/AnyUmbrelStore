@@ -63,7 +63,7 @@ description: >-
   Bild-Cache ist vom Backup ausgenommen (regenerierbar), die SQLite-Datenbank
   (API-Keys, Einstellungen, Admin-Konto) wird gesichert. Nur im lokalen Netz
   bzw. hinter einem VPN betreiben.
-releaseNotes: "1.4.1 - What's Changed fix: bare TVDB id resolves to the series on poster/logo/backdrop endpoints by @PNRxA in https://github.com/PNRxA/openposterdb/pull/85 Full Changelog : https://github.com/PNRxA/openposterdb/compare/v1.4.0...v1.4.1"
+releaseNotes: "1.8.0 - v1.6.0: What's Changed Show images in the admin pages when a CDN holds them by @PNRxA in https://github.com/PNRxA/openposterdb/pull/101 fix: keep language and textless posters out of other IDs' default cache by @PNRxA in https://github.com/PNRxA/openposterdb/pull/102 fix: refresh images made after their title's release by @PNRxA in https://github.com/PNRxA/openposterdb/pull/103 release: v1.6.0 by @PNRxA in https://github.com/PNRxA/openposterdb/pull/104 Full Changelog : https://github.com/PNRxA/openposterdb/compare/v1.5.0...v1.6.0 v1.7.0: What's Changed fix: don't cache movie images under a TVD …"
 developer: PNRxA
 website: https://openposterdb.com
 dependencies: []
