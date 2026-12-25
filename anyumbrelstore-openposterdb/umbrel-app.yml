@@ -63,7 +63,7 @@ description: >-
   Bild-Cache ist vom Backup ausgenommen (regenerierbar), die SQLite-Datenbank
   (API-Keys, Einstellungen, Admin-Konto) wird gesichert. Nur im lokalen Netz
   bzw. hinter einem VPN betreiben.
-releaseNotes: "1.8.0 - v1.6.0: What's Changed Show images in the admin pages when a CDN holds them by @PNRxA in https://github.com/PNRxA/openposterdb/pull/101 fix: keep language and textless posters out of other IDs' default cache by @PNRxA in https://github.com/PNRxA/openposterdb/pull/102 fix: refresh images made after their title's release by @PNRxA in https://github.com/PNRxA/openposterdb/pull/103 release: v1.6.0 by @PNRxA in https://github.com/PNRxA/openposterdb/pull/104 Full Changelog : https://github.com/PNRxA/openposterdb/compare/v1.5.0...v1.6.0 v1.7.0: What's Changed fix: don't cache movie images under a TVD …"
+releaseNotes: "1.10.0 - v1.9.0: What's Changed feat: usage tracking and an admin stats page by @PNRxA in https://github.com/PNRxA/openposterdb/pull/109 Full Changelog : https://github.com/PNRxA/openposterdb/compare/v1.8.0...v1.9.0 v1.10.0: What's Changed feat: add privacy policy and respect Trakt rate limits by @PNRxA in https://github.com/PNRxA/openposterdb/pull/111 Full Changelog : https://github.com/PNRxA/openposterdb/compare/v1.9.0...v1.10.0"
 developer: PNRxA
 website: https://openposterdb.com
 dependencies: []
