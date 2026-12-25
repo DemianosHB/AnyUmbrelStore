@@ -39,13 +39,13 @@ description: >-
   eigenes Login geschützt. Nur im lokalen Netz bzw. hinter einem VPN
   betreiben.
 releaseNotes: >-
-  v3.0.0 - Highlights in 3.0.0 "Mark all as seen" on the Queue page now also hides failed
-  imports you have already looked at. (#967) Notifications now tell you when a Usenet
-  provider has been unreachable for five minutes and when it works again. (#968) Playing a
-  release no longer hangs while another release of the same episode is still being
-  imported: it waits at most 10 seconds for that import, then starts the release you
-  chose. (#970) Provider tuning now skips a port that the provider resets or refuses and
-  keeps measuring the other ports, instead of stopping the whole run. …
+  v3.1.0 - Highlights in 3.1.0 Files start faster when you open them right after they were
+  imported, even while a library scan is running. (#1119) The settings search no longer
+  loses what you type right after you switch to another settings category. (#1125) Files
+  whose NZB lists a part twice and leaves another out can now be repaired with PAR2
+  instead of stopping mid-playback. (#1120) Speed tests no longer stop with an "unknown
+  connection" error and always leave the connections reserved for playback free. Auto-tune
+  no longer fails its cleanup when the provider drops a connection during a measurement. …
 developer: DemianosHB
 website: https://github.com/DemianosHB/neodysk
 dependencies: []
