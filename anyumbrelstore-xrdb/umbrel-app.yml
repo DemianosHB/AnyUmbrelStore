@@ -69,7 +69,7 @@ description: >-
   Clients nutzen die XRDB-URL-Patterns. Der Render-Cache ist vom Backup
   ausgenommen (regenerierbar), die SQLite-Profile-DB wird gesichert. Nur im
   lokalen Netz bzw. hinter einem VPN betreiben.
-releaseNotes: "v4.2.0 - v4.1.0: (2026-12-19) Added configurator: filter the artwork picker by language (FR-251) (50ba0cf) install: set AIOMetadata landscape artwork to XRDB backdrops (014ed2c) posters: watched progress for series and from MDBList (FR-222) (014ed2c) Fixed configurator: caption textless artwork as No text (FR-251) (896212d) Documentation readme: retake the sample and configurator images from v4 (9bd7c97) readme: show a picked artwork and watch progress in the samples (0199e5d) v4.2.0: (2026-12-19) Added web: See It in Action tour in the Start section and README (#580) (9e9a102) Fixed configurator: stop …"
+releaseNotes: "v4.2.1 - (2026-12-25) Choosing artwork for one title could lose your other saved choices if they hadn't loaded yet. That's fixed, along with five smaller problems. If your server uses an API key, please update. Fixed profiles: guard artwork choices like the other profile routes (347a952) configurator: never save over artwork choices that did not load (8a61f8d) artwork: bound the choices cache and fall back from a broken pick (39edb56) trakt: keep a link when the refusal is not about its token (6cf275e) warm: run a warm that outlasts quiet hours every day (00059be) server: read CF-Worker only from a tru …"
 developer: IbbyLabs
 website: https://extendedratings.com
 dependencies: []

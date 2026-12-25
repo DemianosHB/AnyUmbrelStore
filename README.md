@@ -117,7 +117,7 @@ Die App läuft ohne Umbrel-Login-Gate, weil die Bild-Pfade mit dem zufälligen A
 
 ### XRDB
 
-`anyumbrelstore-xrdb` · version `4.2.0` · Media · port `30131` · [Upstream](https://github.com/IbbyLabs/XRDB)
+`anyumbrelstore-xrdb` · version `4.2.1` · Media · port `30131` · [Upstream](https://github.com/IbbyLabs/XRDB)
 
 Self-hosted Artwork-Engine als Drop-in-Alternative zu RatingPosterDB: XRDB generiert Poster, Backdrops, Thumbnails und Logos mit Rating-Badges direkt auf dem Artwork - Bewertungen aus 13 Quellen (IMDb, TMDB, Rotten Tomatoes, Metacritic, Letterboxd, Trakt, SIMKL, MyAnimeList, AniList, Kitsu u. a.). Gegenüber RPDB/OPDB sind die Artwork-Quellen frei wählbar und in ihrer Reihenfolge konfigurierbar, z. B. Fanart.tv als Primärquelle mit TMDB als Fallback. Profile mit eigenem Alias, Stremio-Addon und eine RPDB-Kompatibilitätsroute sind eingebaut.
 
