@@ -107,7 +107,7 @@ The configuration UI is protected by the Umbrel login; only the addon paths Nuvi
 
 ### OpenPosterDB
 
-`anyumbrelstore-openposterdb` · version `1.8.0` · Media · port `30130` · [Upstream](https://github.com/PNRxA/openposterdb)
+`anyumbrelstore-openposterdb` · version `1.10.0` · Media · port `30130` · [Upstream](https://github.com/PNRxA/openposterdb)
 
 Self-hosted Rating-Poster-Service als Drop-in-Alternative zu RatingPosterDB: OpenPosterDB generiert Poster, Logos, Backdrops und Episode-Stills mit Rating-Badges direkt auf dem Artwork - Bewertungen aus IMDb, Rotten Tomatoes (Critics und Audience), Metacritic, Trakt, Letterboxd, MyAnimeList, Roger Ebert und dem MDBList-Score, Artwork von TMDB (optional Fanart.tv, Sprachwahl inklusive). Im Nuvio-Stack ersetzt OPDB RPDB als Poster-Rating-Layer: AIOMetadata übernimmt die OPDB-URL-Templates (Artwork-/URL-Pattern), Watchly den Custom-Template für Poster-Ratings.
 
