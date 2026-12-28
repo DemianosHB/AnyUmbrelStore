@@ -13,7 +13,7 @@ name: Gluetun VPN
 # (Regex erlaubt nur Whitespace dazwischen); erfasst nur den Digest
 # und laesst den -pkgN-Suffix unberuehrt.
 # renovate: datasource=docker depName=ghcr.io/qdm12/gluetun currentValue=latest
-version: "sha256:c6e5137f3e678c597131bcd48b49d57c06427daeadc0381d9f2f2ed2d262fbf3-pkg3"
+version: "sha256:1f3af7a5787debc28a72b739caf1e8602f71241b95da3878372aaf050ce39b95-pkg3"
 tagline: VPN-Client-Container mit eingebautem Web-Interface
 description: >-
   Leichter VPN-Client-Container mit Unterstützung für viele Anbieter,
