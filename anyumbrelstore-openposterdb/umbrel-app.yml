@@ -63,7 +63,7 @@ description: >-
   Bild-Cache ist vom Backup ausgenommen (regenerierbar), die SQLite-Datenbank
   (API-Keys, Einstellungen, Admin-Konto) wird gesichert. Nur im lokalen Netz
   bzw. hinter einem VPN betreiben.
-releaseNotes: "1.12.0 - v1.11.0: What's Changed feat: a shared bar behind all ratings as a badge background by @PNRxA in https://github.com/PNRxA/openposterdb/pull/114 Full Changelog : https://github.com/PNRxA/openposterdb/compare/v1.10.0...v1.11.0 v1.12.0: What's Changed feat: show images that were rendered again in the stats by @PNRxA in https://github.com/PNRxA/openposterdb/pull/117 fix: base API key percentages on requests made with a key by @PNRxA in https://github.com/PNRxA/openposterdb/pull/116 Full Changelog : https://github.com/PNRxA/openposterdb/compare/v1.11.0...v1.12.0"
+releaseNotes: "1.13.0 - What's Changed feat: show which settings requests use, and which go together by @PNRxA in https://github.com/PNRxA/openposterdb/pull/118 Full Changelog : https://github.com/PNRxA/openposterdb/compare/v1.12.0...v1.13.0"
 developer: PNRxA
 website: https://openposterdb.com
 dependencies: []
